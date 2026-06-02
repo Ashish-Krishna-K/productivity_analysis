@@ -210,4 +210,4 @@ final_emp_list = (
 )
 
 emp_df = pd.DataFrame(final_emp_list)
-emp_df.to_csv(OUTPUT_PATH)
+emp_df.to_csv(OUTPUT_PATH, index=False)

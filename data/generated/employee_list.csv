@@ -1,286 +1,286 @@
-,employee_id,first_name,last_name,location,role,date_of_joining,manager_id,department,team
-0,AE0002,Carla,Marshall,Yoderfurt,Manager,2020-03-14,AE0001,Training,Training
-1,AE0003,David,Hanna,Yoderfurt,Manager,2021-10-07,AE0001,Quality,Quality
-2,AE0004,Robin,Thomas,Moralestown,Manager,2020-02-16,AE0001,Operations,Team A
-3,AE0005,Tiffany,Flores,Moralestown,Manager,2021-06-08,AE0001,Operations,Team A
-4,AE0006,Kimberly,Nguyen,Yoderfurt,Manager,2020-07-05,AE0001,Operations,Team C
-5,AE0007,Michael,Ruiz,Moralestown,Manager,2021-02-12,AE0001,Operations,Team B
-6,AE0008,Rachel,Ramsey,Yoderfurt,Manager,2020-01-29,AE0001,Operations,Team C
-7,AE0009,Zachary,Edwards,Moralestown,Manager,2021-11-25,AE0001,Operations,Team D
-8,AE0010,Brandon,Mcconnell,Yoderfurt,Manager,2020-12-27,AE0001,Operations,Team B
-9,AE0011,Matthew,Casey,Moralestown,Manager,2020-08-31,AE0001,Operations,Team D
-10,AE0012,Jasmine,Wilson,Yoderfurt,Manager,2021-02-09,AE0001,Operations,Team B
-11,AE0013,Matthew,Strong,Yoderfurt,Manager,2021-12-23,AE0001,Operations,Team A
-12,AE0014,Christopher,Russo,Yoderfurt,Manager,2020-04-17,AE0001,Operations,Team B
-13,AE0015,Lori,Hernandez,Moralestown,Manager,2020-07-19,AE0001,Operations,Team D
-14,AE0016,Lori,Turner,Moralestown,Manager,2020-10-09,AE0001,Operations,Team A
-15,AE0017,Chad,Perez,Yoderfurt,Manager,2020-07-11,AE0001,Operations,Team B
-16,AE0018,Dennis,Barnes,Moralestown,Manager,2021-10-20,AE0001,Operations,Team B
-17,AE0019,Marvin,Burgess,Moralestown,Manager,2020-03-15,AE0001,Operations,Team D
-18,AE0020,William,Moreno,Moralestown,Manager,2021-06-08,AE0001,Operations,Team C
-19,AE0021,Pam,Sutton,Yoderfurt,Manager,2020-02-12,AE0001,Operations,Team D
-20,AE0022,Kyle,Richardson,Yoderfurt,Trainer,2024-02-16,AE0002,Training,Training
-21,AE0023,Brandy,Thomas,Yoderfurt,Trainer,2022-06-15,AE0002,Training,Training
-22,AE0024,Angelica,Ellis,Yoderfurt,Trainer,2023-03-25,AE0002,Training,Training
-23,AE0025,Katherine,Garcia,Moralestown,Trainer,2024-08-22,AE0002,Training,Training
-24,AE0026,Joshua,Knight,Yoderfurt,Auditor,2023-12-09,AE0003,Quality,Quality
-25,AE0027,Walter,Hendricks,Yoderfurt,Auditor,2023-11-14,AE0003,Quality,Quality
-26,AE0028,Christopher,Hogan,Moralestown,Auditor,2024-07-28,AE0003,Quality,Quality
-27,AE0029,David,Beck,Yoderfurt,Auditor,2023-05-17,AE0003,Quality,Quality
-28,AE0030,Jessica,Snyder,Moralestown,Auditor,2022-08-15,AE0003,Quality,Quality
-29,AE0031,Cody,Bryan,Moralestown,Auditor,2022-06-24,AE0003,Quality,Quality
-30,AE0032,Jodi,Jensen,Moralestown,Auditor,2023-09-19,AE0003,Quality,Quality
-31,AE0033,Anthony,Holmes,Yoderfurt,Auditor,2023-10-14,AE0003,Quality,Quality
-32,AE0034,Ashley,Hughes,Moralestown,Auditor,2022-12-15,AE0003,Quality,Quality
-33,AE0035,Heather,Pierce,Moralestown,Agent,2024-03-11,AE0004,Operations,Team A
-34,AE0036,Jerry,Murray,Moralestown,Agent,2025-05-14,AE0004,Operations,Team A
-35,AE0037,Alvin,Anderson,Yoderfurt,Agent,2025-07-25,AE0004,Operations,Team A
-36,AE0038,Christopher,Montoya,Moralestown,Agent,2025-09-02,AE0004,Operations,Team A
-37,AE0039,Troy,Baker,Moralestown,Agent,2024-03-23,AE0004,Operations,Team A
-38,AE0040,Jesse,Coleman,Moralestown,Agent,2025-09-27,AE0004,Operations,Team A
-39,AE0041,Casey,Burnett,Moralestown,Agent,2025-08-19,AE0004,Operations,Team A
-40,AE0042,Shelby,Bryan,Yoderfurt,Agent,2025-05-28,AE0004,Operations,Team A
-41,AE0043,John,Salinas,Moralestown,Agent,2024-04-08,AE0004,Operations,Team A
-42,AE0044,Thomas,Turner,Yoderfurt,Agent,2024-02-06,AE0004,Operations,Team A
-43,AE0045,Nicholas,Castillo,Moralestown,Agent,2025-03-11,AE0004,Operations,Team A
-44,AE0046,Anthony,Richards,Yoderfurt,Agent,2024-10-12,AE0004,Operations,Team A
-45,AE0047,Lauren,Howell,Moralestown,Agent,2024-01-09,AE0004,Operations,Team A
-46,AE0048,Tonya,Ellis,Moralestown,Agent,2024-03-04,AE0004,Operations,Team A
-47,AE0049,Heather,Brown,Yoderfurt,Agent,2025-09-27,AE0005,Operations,Team A
-48,AE0050,Rhonda,Li,Yoderfurt,Agent,2025-05-06,AE0005,Operations,Team A
-49,AE0051,Brenda,Ray,Yoderfurt,Agent,2024-12-10,AE0005,Operations,Team A
-50,AE0052,Ian,Johnson,Moralestown,Agent,2024-04-27,AE0005,Operations,Team A
-51,AE0053,Margaret,Watkins,Yoderfurt,Agent,2024-07-27,AE0005,Operations,Team A
-52,AE0054,Jessica,Mclean,Yoderfurt,Agent,2024-04-30,AE0005,Operations,Team A
-53,AE0055,Curtis,Castillo,Yoderfurt,Agent,2025-07-18,AE0005,Operations,Team A
-54,AE0056,Dana,Castro,Moralestown,Agent,2025-09-13,AE0005,Operations,Team A
-55,AE0057,Rebecca,Simpson,Moralestown,Agent,2025-07-24,AE0005,Operations,Team A
-56,AE0058,Aaron,Williams,Moralestown,Agent,2025-05-04,AE0005,Operations,Team A
-57,AE0059,Jonathan,Lyons,Moralestown,Agent,2025-02-14,AE0005,Operations,Team A
-58,AE0060,Scott,Clark,Yoderfurt,Agent,2024-01-30,AE0005,Operations,Team A
-59,AE0061,Tristan,Juarez,Moralestown,Agent,2024-09-13,AE0005,Operations,Team A
-60,AE0062,Donna,Greer,Yoderfurt,Agent,2025-02-28,AE0005,Operations,Team A
-61,AE0063,Adrian,Mahoney,Yoderfurt,Agent,2024-10-25,AE0006,Operations,Team C
-62,AE0064,James,Callahan,Yoderfurt,Agent,2025-08-03,AE0006,Operations,Team C
-63,AE0065,Sara,Torres,Moralestown,Agent,2024-07-26,AE0006,Operations,Team C
-64,AE0066,Dawn,Rocha,Yoderfurt,Agent,2025-06-10,AE0006,Operations,Team C
-65,AE0067,Sean,Sherman,Yoderfurt,Agent,2025-06-18,AE0006,Operations,Team C
-66,AE0068,Kathryn,Lynch,Moralestown,Agent,2025-08-22,AE0006,Operations,Team C
-67,AE0069,Kristen,Lee,Yoderfurt,Agent,2025-07-19,AE0006,Operations,Team C
-68,AE0070,Cindy,Stewart,Yoderfurt,Agent,2025-05-11,AE0006,Operations,Team C
-69,AE0071,Richard,Price,Yoderfurt,Agent,2024-10-05,AE0006,Operations,Team C
-70,AE0072,Cheyenne,Reynolds,Moralestown,Agent,2025-11-15,AE0006,Operations,Team C
-71,AE0073,Katie,Hunt,Yoderfurt,Agent,2025-07-18,AE0006,Operations,Team C
-72,AE0074,Marie,Nixon,Yoderfurt,Agent,2025-08-18,AE0006,Operations,Team C
-73,AE0075,Dennis,Hull,Moralestown,Agent,2024-07-27,AE0006,Operations,Team C
-74,AE0076,Denise,Cunningham,Yoderfurt,Agent,2024-11-18,AE0006,Operations,Team C
-75,AE0077,Misty,Washington,Yoderfurt,Agent,2025-02-09,AE0007,Operations,Team B
-76,AE0078,Matthew,Griffith,Yoderfurt,Agent,2025-06-28,AE0007,Operations,Team B
-77,AE0079,Mary,Winters,Moralestown,Agent,2025-09-01,AE0007,Operations,Team B
-78,AE0080,Christopher,Martinez,Yoderfurt,Agent,2024-09-19,AE0007,Operations,Team B
-79,AE0081,Kathryn,Nelson,Yoderfurt,Agent,2024-12-13,AE0007,Operations,Team B
-80,AE0082,Mark,Willis,Moralestown,Agent,2025-01-18,AE0007,Operations,Team B
-81,AE0083,Stephanie,Terry,Yoderfurt,Agent,2025-01-21,AE0007,Operations,Team B
-82,AE0084,Adam,Olsen,Yoderfurt,Agent,2024-09-16,AE0007,Operations,Team B
-83,AE0085,Melanie,Wood,Moralestown,Agent,2025-01-25,AE0007,Operations,Team B
-84,AE0086,Christopher,Palmer,Yoderfurt,Agent,2025-03-30,AE0007,Operations,Team B
-85,AE0087,Amber,Adkins,Yoderfurt,Agent,2024-03-29,AE0007,Operations,Team B
-86,AE0088,Brandon,Burnett,Yoderfurt,Agent,2024-07-10,AE0007,Operations,Team B
-87,AE0089,Daniel,Ramos,Yoderfurt,Agent,2025-08-18,AE0007,Operations,Team B
-88,AE0090,Isabel,Bishop,Yoderfurt,Agent,2024-07-22,AE0007,Operations,Team B
-89,AE0091,Keith,Mendez,Moralestown,Agent,2024-10-18,AE0008,Operations,Team C
-90,AE0092,James,Walter,Moralestown,Agent,2025-01-23,AE0008,Operations,Team C
-91,AE0093,Mary,Fuller,Yoderfurt,Agent,2024-12-30,AE0008,Operations,Team C
-92,AE0094,Paul,White,Yoderfurt,Agent,2024-12-14,AE0008,Operations,Team C
-93,AE0095,Rick,Allen,Moralestown,Agent,2025-10-13,AE0008,Operations,Team C
-94,AE0096,Chelsea,Mendoza,Moralestown,Agent,2024-10-31,AE0008,Operations,Team C
-95,AE0097,Kevin,Williamson,Yoderfurt,Agent,2025-03-01,AE0008,Operations,Team C
-96,AE0098,Michael,White,Yoderfurt,Agent,2025-12-14,AE0008,Operations,Team C
-97,AE0099,Samuel,Joseph,Yoderfurt,Agent,2024-04-02,AE0008,Operations,Team C
-98,AE0100,Tammy,King,Yoderfurt,Agent,2024-12-25,AE0008,Operations,Team C
-99,AE0101,Heidi,Moore,Yoderfurt,Agent,2024-09-12,AE0008,Operations,Team C
-100,AE0102,Paul,Powers,Yoderfurt,Agent,2024-11-07,AE0008,Operations,Team C
-101,AE0103,Henry,Thompson,Moralestown,Agent,2025-05-12,AE0008,Operations,Team C
-102,AE0104,James,Vasquez,Yoderfurt,Agent,2025-11-13,AE0008,Operations,Team C
-103,AE0105,Daniel,Buchanan,Moralestown,Agent,2025-06-09,AE0009,Operations,Team D
-104,AE0106,Marie,Schwartz,Moralestown,Agent,2024-11-14,AE0009,Operations,Team D
-105,AE0107,Jennifer,Boyd,Yoderfurt,Agent,2025-08-28,AE0009,Operations,Team D
-106,AE0108,Joshua,Acevedo,Moralestown,Agent,2024-06-29,AE0009,Operations,Team D
-107,AE0109,Deborah,Hobbs,Yoderfurt,Agent,2025-10-20,AE0009,Operations,Team D
-108,AE0110,Amanda,Jordan,Yoderfurt,Agent,2025-09-01,AE0009,Operations,Team D
-109,AE0111,Jacob,Nicholson,Moralestown,Agent,2025-04-24,AE0009,Operations,Team D
-110,AE0112,Phyllis,Patrick,Moralestown,Agent,2024-08-11,AE0009,Operations,Team D
-111,AE0113,Matthew,Miller,Yoderfurt,Agent,2025-06-11,AE0009,Operations,Team D
-112,AE0114,Brandon,Chen,Moralestown,Agent,2024-06-12,AE0009,Operations,Team D
-113,AE0115,Debbie,Thomas,Yoderfurt,Agent,2025-09-04,AE0009,Operations,Team D
-114,AE0116,Brandon,Cannon,Yoderfurt,Agent,2025-08-25,AE0009,Operations,Team D
-115,AE0117,Curtis,Brown,Moralestown,Agent,2025-03-19,AE0009,Operations,Team D
-116,AE0118,Jose,Benjamin,Moralestown,Agent,2024-11-29,AE0009,Operations,Team D
-117,AE0119,Gary,Davis,Moralestown,Agent,2025-10-30,AE0010,Operations,Team B
-118,AE0120,Brandi,Flores,Moralestown,Agent,2024-05-15,AE0010,Operations,Team B
-119,AE0121,William,Wiggins,Moralestown,Agent,2025-10-26,AE0010,Operations,Team B
-120,AE0122,Joel,Rodriguez,Moralestown,Agent,2024-12-03,AE0010,Operations,Team B
-121,AE0123,Robert,Blackwell,Yoderfurt,Agent,2025-11-11,AE0010,Operations,Team B
-122,AE0124,Dawn,Nguyen,Moralestown,Agent,2025-05-02,AE0010,Operations,Team B
-123,AE0125,Brad,Jackson,Yoderfurt,Agent,2024-12-18,AE0010,Operations,Team B
-124,AE0126,Desiree,Morris,Yoderfurt,Agent,2025-01-04,AE0010,Operations,Team B
-125,AE0127,Nicholas,Carson,Moralestown,Agent,2025-08-30,AE0010,Operations,Team B
-126,AE0128,John,Johnson,Yoderfurt,Agent,2024-05-20,AE0010,Operations,Team B
-127,AE0129,Diana,Reeves,Moralestown,Agent,2025-06-30,AE0010,Operations,Team B
-128,AE0130,Andre,Brown,Yoderfurt,Agent,2025-01-24,AE0010,Operations,Team B
-129,AE0131,Wanda,Bowman,Yoderfurt,Agent,2024-03-29,AE0010,Operations,Team B
-130,AE0132,Kimberly,Harris,Yoderfurt,Agent,2024-08-23,AE0010,Operations,Team B
-131,AE0133,Michael,Myers,Moralestown,Agent,2024-06-17,AE0011,Operations,Team D
-132,AE0134,Carrie,Franklin,Yoderfurt,Agent,2024-08-11,AE0011,Operations,Team D
-133,AE0135,Jacob,Delgado,Yoderfurt,Agent,2025-03-21,AE0011,Operations,Team D
-134,AE0136,Tim,Jones,Yoderfurt,Agent,2025-02-09,AE0011,Operations,Team D
-135,AE0137,Michelle,Golden,Yoderfurt,Agent,2024-10-16,AE0011,Operations,Team D
-136,AE0138,Kelly,Price,Yoderfurt,Agent,2024-06-25,AE0011,Operations,Team D
-137,AE0139,John,Wolf,Yoderfurt,Agent,2025-12-25,AE0011,Operations,Team D
-138,AE0140,Christina,Schultz,Moralestown,Agent,2025-07-31,AE0011,Operations,Team D
-139,AE0141,Elizabeth,White,Moralestown,Agent,2025-04-27,AE0011,Operations,Team D
-140,AE0142,Charles,Santiago,Moralestown,Agent,2024-06-02,AE0011,Operations,Team D
-141,AE0143,Thomas,Peck,Yoderfurt,Agent,2024-08-03,AE0011,Operations,Team D
-142,AE0144,Lindsay,Proctor,Moralestown,Agent,2025-08-08,AE0011,Operations,Team D
-143,AE0145,Garrett,Taylor,Yoderfurt,Agent,2025-07-22,AE0011,Operations,Team D
-144,AE0146,Mary,Simmons,Moralestown,Agent,2025-12-29,AE0011,Operations,Team D
-145,AE0147,Teresa,Gonzales,Yoderfurt,Agent,2025-09-02,AE0012,Operations,Team B
-146,AE0148,Tracy,Carter,Moralestown,Agent,2024-08-29,AE0012,Operations,Team B
-147,AE0149,David,Parker,Yoderfurt,Agent,2024-11-19,AE0012,Operations,Team B
-148,AE0150,James,Flores,Yoderfurt,Agent,2024-06-12,AE0012,Operations,Team B
-149,AE0151,Stephen,Love,Moralestown,Agent,2024-05-19,AE0012,Operations,Team B
-150,AE0152,Kyle,Murphy,Yoderfurt,Agent,2024-01-11,AE0012,Operations,Team B
-151,AE0153,Caitlyn,Ortiz,Yoderfurt,Agent,2025-06-09,AE0012,Operations,Team B
-152,AE0154,Donna,Stewart,Moralestown,Agent,2025-11-13,AE0012,Operations,Team B
-153,AE0155,Sydney,Chavez,Yoderfurt,Agent,2025-08-27,AE0012,Operations,Team B
-154,AE0156,Joseph,Bauer,Moralestown,Agent,2025-07-06,AE0012,Operations,Team B
-155,AE0157,Mark,Gray,Moralestown,Agent,2025-09-23,AE0012,Operations,Team B
-156,AE0158,Destiny,Smith,Moralestown,Agent,2025-10-22,AE0012,Operations,Team B
-157,AE0159,Cole,Pierce,Moralestown,Agent,2025-10-05,AE0012,Operations,Team B
-158,AE0160,Stephanie,Morris,Yoderfurt,Agent,2024-07-23,AE0012,Operations,Team B
-159,AE0161,David,Moore,Moralestown,Agent,2024-06-13,AE0013,Operations,Team A
-160,AE0162,Patrick,Hensley,Yoderfurt,Agent,2025-11-25,AE0013,Operations,Team A
-161,AE0163,Tyler,Ho,Moralestown,Agent,2024-12-27,AE0013,Operations,Team A
-162,AE0164,Darrell,Pitts,Moralestown,Agent,2024-03-28,AE0013,Operations,Team A
-163,AE0165,Emily,Garcia,Yoderfurt,Agent,2024-05-18,AE0013,Operations,Team A
-164,AE0166,Jose,Larson,Moralestown,Agent,2025-03-02,AE0013,Operations,Team A
-165,AE0167,Richard,Gould,Yoderfurt,Agent,2025-10-09,AE0013,Operations,Team A
-166,AE0168,Angela,Rich,Moralestown,Agent,2024-08-05,AE0013,Operations,Team A
-167,AE0169,Christina,Hill,Yoderfurt,Agent,2025-07-16,AE0013,Operations,Team A
-168,AE0170,Douglas,Robertson,Yoderfurt,Agent,2025-01-02,AE0013,Operations,Team A
-169,AE0171,Pamela,Dixon,Moralestown,Agent,2024-03-01,AE0013,Operations,Team A
-170,AE0172,Shawn,Crawford,Moralestown,Agent,2025-12-05,AE0013,Operations,Team A
-171,AE0173,Sandra,Baker,Yoderfurt,Agent,2024-04-19,AE0013,Operations,Team A
-172,AE0174,Crystal,Collins,Yoderfurt,Agent,2025-01-03,AE0013,Operations,Team A
-173,AE0175,Norma,Rosales,Yoderfurt,Agent,2025-01-21,AE0014,Operations,Team B
-174,AE0176,Nancy,Jimenez,Yoderfurt,Agent,2024-05-14,AE0014,Operations,Team B
-175,AE0177,Jessica,Tucker,Yoderfurt,Agent,2025-11-09,AE0014,Operations,Team B
-176,AE0178,James,Booth,Yoderfurt,Agent,2025-03-01,AE0014,Operations,Team B
-177,AE0179,Richard,Smith,Yoderfurt,Agent,2025-02-20,AE0014,Operations,Team B
-178,AE0180,Timothy,Edwards,Moralestown,Agent,2025-05-23,AE0014,Operations,Team B
-179,AE0181,Robert,Bautista,Moralestown,Agent,2024-02-08,AE0014,Operations,Team B
-180,AE0182,Bradley,Williams,Moralestown,Agent,2024-02-03,AE0014,Operations,Team B
-181,AE0183,Summer,Johnson,Moralestown,Agent,2024-11-10,AE0014,Operations,Team B
-182,AE0184,Julie,Baker,Moralestown,Agent,2025-01-10,AE0014,Operations,Team B
-183,AE0185,Anne,Chambers,Yoderfurt,Agent,2024-06-30,AE0014,Operations,Team B
-184,AE0186,Kelsey,Fowler,Yoderfurt,Agent,2024-04-09,AE0014,Operations,Team B
-185,AE0187,Cynthia,Hood,Moralestown,Agent,2024-12-31,AE0014,Operations,Team B
-186,AE0188,Linda,Hale,Moralestown,Agent,2025-07-17,AE0014,Operations,Team B
-187,AE0189,Katherine,Ewing,Moralestown,Agent,2025-10-04,AE0015,Operations,Team D
-188,AE0190,Jenna,Rodgers,Yoderfurt,Agent,2025-01-19,AE0015,Operations,Team D
-189,AE0191,Richard,Cook,Yoderfurt,Agent,2025-07-10,AE0015,Operations,Team D
-190,AE0192,Daniel,Berry,Moralestown,Agent,2024-10-03,AE0015,Operations,Team D
-191,AE0193,Amy,Powers,Yoderfurt,Agent,2025-10-07,AE0015,Operations,Team D
-192,AE0194,Jacob,Patton,Moralestown,Agent,2024-01-06,AE0015,Operations,Team D
-193,AE0195,Robert,Miller,Moralestown,Agent,2025-05-22,AE0015,Operations,Team D
-194,AE0196,Joshua,Johnson,Moralestown,Agent,2025-03-06,AE0015,Operations,Team D
-195,AE0197,Molly,Howard,Yoderfurt,Agent,2025-07-10,AE0015,Operations,Team D
-196,AE0198,Elizabeth,Donovan,Moralestown,Agent,2024-03-31,AE0015,Operations,Team D
-197,AE0199,Renee,Fleming,Yoderfurt,Agent,2025-07-14,AE0015,Operations,Team D
-198,AE0200,Ryan,Morgan,Moralestown,Agent,2024-01-01,AE0015,Operations,Team D
-199,AE0201,Gary,Peterson,Moralestown,Agent,2024-03-31,AE0015,Operations,Team D
-200,AE0202,Victoria,Wong,Yoderfurt,Agent,2025-05-11,AE0015,Operations,Team D
-201,AE0203,Jared,Stewart,Moralestown,Agent,2025-02-02,AE0016,Operations,Team A
-202,AE0204,Abigail,Duncan,Yoderfurt,Agent,2024-12-03,AE0016,Operations,Team A
-203,AE0205,Michelle,Madden,Moralestown,Agent,2024-01-10,AE0016,Operations,Team A
-204,AE0206,Melissa,Mclean,Moralestown,Agent,2025-08-21,AE0016,Operations,Team A
-205,AE0207,Megan,Mcclure,Moralestown,Agent,2024-09-29,AE0016,Operations,Team A
-206,AE0208,Cameron,Davis,Moralestown,Agent,2024-04-10,AE0016,Operations,Team A
-207,AE0209,Sherri,Warren,Yoderfurt,Agent,2024-03-01,AE0016,Operations,Team A
-208,AE0210,Jennifer,Andrews,Moralestown,Agent,2024-09-09,AE0016,Operations,Team A
-209,AE0211,John,Decker,Yoderfurt,Agent,2024-04-15,AE0016,Operations,Team A
-210,AE0212,Joan,Ramirez,Moralestown,Agent,2025-12-18,AE0016,Operations,Team A
-211,AE0213,Patrick,Schmidt,Yoderfurt,Agent,2024-06-19,AE0016,Operations,Team A
-212,AE0214,Ariel,Jennings,Moralestown,Agent,2024-03-31,AE0016,Operations,Team A
-213,AE0215,Jesse,Ryan,Yoderfurt,Agent,2025-08-25,AE0016,Operations,Team A
-214,AE0216,Christopher,Clarke,Yoderfurt,Agent,2025-09-29,AE0016,Operations,Team A
-215,AE0217,Deborah,Richardson,Yoderfurt,Agent,2025-06-24,AE0017,Operations,Team B
-216,AE0218,Emily,Rasmussen,Yoderfurt,Agent,2025-05-21,AE0017,Operations,Team B
-217,AE0219,Andrea,Anderson,Moralestown,Agent,2025-08-01,AE0017,Operations,Team B
-218,AE0220,Brandon,Johnson,Yoderfurt,Agent,2025-11-19,AE0017,Operations,Team B
-219,AE0221,Aaron,Farmer,Moralestown,Agent,2025-12-07,AE0017,Operations,Team B
-220,AE0222,Mathew,Daugherty,Yoderfurt,Agent,2024-08-22,AE0017,Operations,Team B
-221,AE0223,Jacob,Johnson,Yoderfurt,Agent,2024-12-29,AE0017,Operations,Team B
-222,AE0224,Kristen,Mullins,Moralestown,Agent,2025-04-15,AE0017,Operations,Team B
-223,AE0225,Barry,Scott,Moralestown,Agent,2025-02-28,AE0017,Operations,Team B
-224,AE0226,Diane,Herrera,Moralestown,Agent,2024-01-27,AE0017,Operations,Team B
-225,AE0227,Sarah,Brown,Yoderfurt,Agent,2025-03-23,AE0017,Operations,Team B
-226,AE0228,Chelsea,Shepherd,Yoderfurt,Agent,2024-06-19,AE0017,Operations,Team B
-227,AE0229,Chelsea,Williams,Moralestown,Agent,2024-01-19,AE0017,Operations,Team B
-228,AE0230,Samuel,Shelton,Moralestown,Agent,2025-03-06,AE0017,Operations,Team B
-229,AE0231,Michael,Parker,Yoderfurt,Agent,2025-09-02,AE0018,Operations,Team B
-230,AE0232,Robert,Anderson,Yoderfurt,Agent,2025-12-24,AE0018,Operations,Team B
-231,AE0233,Grace,Willis,Yoderfurt,Agent,2025-12-17,AE0018,Operations,Team B
-232,AE0234,James,Taylor,Yoderfurt,Agent,2025-10-22,AE0018,Operations,Team B
-233,AE0235,Julie,Moreno,Yoderfurt,Agent,2024-04-04,AE0018,Operations,Team B
-234,AE0236,Kimberly,Spears,Moralestown,Agent,2025-05-28,AE0018,Operations,Team B
-235,AE0237,Crystal,Lewis,Yoderfurt,Agent,2024-12-07,AE0018,Operations,Team B
-236,AE0238,Jennifer,Smith,Yoderfurt,Agent,2025-06-26,AE0018,Operations,Team B
-237,AE0239,Bradley,Davis,Moralestown,Agent,2025-02-07,AE0018,Operations,Team B
-238,AE0240,Lisa,Jones,Moralestown,Agent,2024-07-31,AE0018,Operations,Team B
-239,AE0241,Michael,Rose,Yoderfurt,Agent,2024-01-21,AE0018,Operations,Team B
-240,AE0242,Michele,Riggs,Moralestown,Agent,2024-10-16,AE0018,Operations,Team B
-241,AE0243,Katherine,King,Yoderfurt,Agent,2024-11-09,AE0018,Operations,Team B
-242,AE0244,Richard,Hernandez,Yoderfurt,Agent,2025-01-03,AE0018,Operations,Team B
-243,AE0245,Marie,Nelson,Yoderfurt,Agent,2025-04-06,AE0019,Operations,Team D
-244,AE0246,Sean,Castillo,Yoderfurt,Agent,2025-05-07,AE0019,Operations,Team D
-245,AE0247,Stacey,Pearson,Yoderfurt,Agent,2024-09-18,AE0019,Operations,Team D
-246,AE0248,Bruce,Middleton,Moralestown,Agent,2025-03-30,AE0019,Operations,Team D
-247,AE0249,David,Gutierrez,Moralestown,Agent,2025-05-16,AE0019,Operations,Team D
-248,AE0250,Lauren,Mitchell,Moralestown,Agent,2024-11-19,AE0019,Operations,Team D
-249,AE0251,Tina,Yu,Yoderfurt,Agent,2024-05-20,AE0019,Operations,Team D
-250,AE0252,Sean,Arnold,Moralestown,Agent,2025-04-08,AE0019,Operations,Team D
-251,AE0253,Maria,Ramirez,Yoderfurt,Agent,2024-02-08,AE0019,Operations,Team D
-252,AE0254,Stephanie,Bass,Yoderfurt,Agent,2024-06-17,AE0019,Operations,Team D
-253,AE0255,Jennifer,Beck,Yoderfurt,Agent,2025-11-19,AE0019,Operations,Team D
-254,AE0256,Sarah,Thomas,Yoderfurt,Agent,2025-03-09,AE0019,Operations,Team D
-255,AE0257,Patricia,Carey,Moralestown,Agent,2025-09-10,AE0019,Operations,Team D
-256,AE0258,Ashley,Johnson,Yoderfurt,Agent,2025-03-17,AE0019,Operations,Team D
-257,AE0259,Brandon,Parrish,Moralestown,Agent,2024-01-29,AE0020,Operations,Team C
-258,AE0260,Angela,Phillips,Yoderfurt,Agent,2024-04-23,AE0020,Operations,Team C
-259,AE0261,John,Fitzpatrick,Yoderfurt,Agent,2024-06-05,AE0020,Operations,Team C
-260,AE0262,Rebecca,Hernandez,Moralestown,Agent,2025-06-03,AE0020,Operations,Team C
-261,AE0263,Chris,Hicks,Moralestown,Agent,2025-09-18,AE0020,Operations,Team C
-262,AE0264,Victoria,Peterson,Moralestown,Agent,2024-07-23,AE0020,Operations,Team C
-263,AE0265,Robert,Bishop,Yoderfurt,Agent,2025-07-07,AE0020,Operations,Team C
-264,AE0266,Emily,Torres,Yoderfurt,Agent,2025-04-03,AE0020,Operations,Team C
-265,AE0267,Bruce,Russell,Moralestown,Agent,2024-05-06,AE0020,Operations,Team C
-266,AE0268,Maria,Perez,Yoderfurt,Agent,2025-10-09,AE0020,Operations,Team C
-267,AE0269,Jacqueline,Bell,Moralestown,Agent,2024-05-04,AE0020,Operations,Team C
-268,AE0270,Christopher,Myers,Yoderfurt,Agent,2024-04-21,AE0020,Operations,Team C
-269,AE0271,Natalie,Clark,Moralestown,Agent,2024-01-02,AE0020,Operations,Team C
-270,AE0272,Katherine,Cain,Yoderfurt,Agent,2024-11-01,AE0020,Operations,Team C
-271,AE0273,George,Garcia,Moralestown,Agent,2024-01-21,AE0021,Operations,Team D
-272,AE0274,Randy,Myers,Yoderfurt,Agent,2025-12-01,AE0021,Operations,Team D
-273,AE0275,William,Rodriguez,Moralestown,Agent,2024-11-24,AE0021,Operations,Team D
-274,AE0276,Brandon,Jones,Yoderfurt,Agent,2024-07-23,AE0021,Operations,Team D
-275,AE0277,Jasmine,Anderson,Yoderfurt,Agent,2025-05-24,AE0021,Operations,Team D
-276,AE0278,Patricia,Kelly,Moralestown,Agent,2024-03-07,AE0021,Operations,Team D
-277,AE0279,Miranda,Bird,Yoderfurt,Agent,2025-07-24,AE0021,Operations,Team D
-278,AE0280,Tanya,Perez,Yoderfurt,Agent,2024-04-23,AE0021,Operations,Team D
-279,AE0281,Arthur,Manning,Yoderfurt,Agent,2025-05-05,AE0021,Operations,Team D
-280,AE0282,Jenny,Jordan,Yoderfurt,Agent,2025-04-14,AE0021,Operations,Team D
-281,AE0283,Faith,Jackson,Yoderfurt,Agent,2025-04-29,AE0021,Operations,Team D
-282,AE0284,Michael,Stephens,Yoderfurt,Agent,2024-09-01,AE0021,Operations,Team D
-283,AE0285,Tiffany,Norton,Moralestown,Agent,2025-05-31,AE0021,Operations,Team D
-284,AE0286,Melissa,Morales,Moralestown,Agent,2025-07-04,AE0021,Operations,Team D
+employee_id,first_name,last_name,location,role,date_of_joining,manager_id,department,team
+AE0002,Tyler,Walters,New Todd,Manager,2021-07-06,AE0001,Training,Training
+AE0003,Victoria,Nguyen,New Stephen,Manager,2020-03-02,AE0001,Quality,Quality
+AE0004,Lisa,Carson,New Stephen,Manager,2020-06-07,AE0001,Operations,Team C
+AE0005,Deanna,Wright,New Stephen,Manager,2020-04-25,AE0001,Operations,Team A
+AE0006,Angela,Garcia,New Todd,Manager,2020-08-16,AE0001,Operations,Team C
+AE0007,William,Townsend,New Todd,Manager,2021-10-02,AE0001,Operations,Team B
+AE0008,Jennifer,Watkins,New Stephen,Manager,2020-07-19,AE0001,Operations,Team B
+AE0009,Kenneth,Powell,New Stephen,Manager,2021-12-12,AE0001,Operations,Team C
+AE0010,Michael,Smith,New Todd,Manager,2021-01-09,AE0001,Operations,Team A
+AE0011,Olivia,Rivera,New Stephen,Manager,2021-05-26,AE0001,Operations,Team C
+AE0012,Justin,Marquez,New Stephen,Manager,2020-05-24,AE0001,Operations,Team D
+AE0013,Kevin,Ortiz,New Stephen,Manager,2020-09-15,AE0001,Operations,Team B
+AE0014,Travis,Williams,New Stephen,Manager,2021-12-20,AE0001,Operations,Team D
+AE0015,Brooke,Johnson,New Todd,Manager,2020-05-30,AE0001,Operations,Team D
+AE0016,Audrey,Gill,New Todd,Manager,2020-07-23,AE0001,Operations,Team A
+AE0017,Ashley,Taylor,New Stephen,Manager,2021-03-25,AE0001,Operations,Team A
+AE0018,Barbara,Smith,New Stephen,Manager,2020-04-01,AE0001,Operations,Team B
+AE0019,Kristin,Cook,New Stephen,Manager,2021-06-06,AE0001,Operations,Team D
+AE0020,Jenny,Ruiz,New Stephen,Manager,2021-03-19,AE0001,Operations,Team A
+AE0021,Wendy,Morse,New Stephen,Manager,2020-07-02,AE0001,Operations,Team B
+AE0022,Amanda,Thomas,New Stephen,Trainer,2023-01-30,AE0002,Training,Training
+AE0023,Tabitha,Thomas,New Stephen,Trainer,2023-12-27,AE0002,Training,Training
+AE0024,Ann,Richardson,New Todd,Trainer,2024-11-20,AE0002,Training,Training
+AE0025,Theodore,Cameron,New Todd,Trainer,2024-09-01,AE0002,Training,Training
+AE0026,Ashley,Jackson,New Todd,Auditor,2022-05-03,AE0003,Quality,Quality
+AE0027,Christine,Jackson,New Todd,Auditor,2022-10-17,AE0003,Quality,Quality
+AE0028,Elaine,Bryant,New Stephen,Auditor,2023-12-24,AE0003,Quality,Quality
+AE0029,Bryan,Hahn,New Stephen,Auditor,2023-10-04,AE0003,Quality,Quality
+AE0030,Jacob,Buckley,New Stephen,Auditor,2022-01-29,AE0003,Quality,Quality
+AE0031,Katherine,Thornton,New Todd,Auditor,2024-10-06,AE0003,Quality,Quality
+AE0032,Alexandra,Ryan,New Todd,Auditor,2022-08-31,AE0003,Quality,Quality
+AE0033,Rebecca,Ramirez,New Todd,Auditor,2024-04-05,AE0003,Quality,Quality
+AE0034,William,Wise,New Stephen,Auditor,2023-01-14,AE0003,Quality,Quality
+AE0035,Chelsea,Schwartz,New Todd,Agent,2024-01-22,AE0004,Operations,Team C
+AE0036,Daniel,Park,New Todd,Agent,2025-04-17,AE0004,Operations,Team C
+AE0037,Shannon,Dunn,New Todd,Agent,2025-01-26,AE0004,Operations,Team C
+AE0038,Phillip,Meyers,New Stephen,Agent,2024-01-12,AE0004,Operations,Team C
+AE0039,John,Miranda,New Stephen,Agent,2025-08-17,AE0004,Operations,Team C
+AE0040,Ryan,Tapia,New Stephen,Agent,2025-12-12,AE0004,Operations,Team C
+AE0041,Tamara,Escobar,New Todd,Agent,2025-10-12,AE0004,Operations,Team C
+AE0042,Denise,Kirk,New Stephen,Agent,2024-11-11,AE0004,Operations,Team C
+AE0043,Diana,Jackson,New Stephen,Agent,2025-02-08,AE0004,Operations,Team C
+AE0044,Joyce,Goodman,New Stephen,Agent,2024-12-23,AE0004,Operations,Team C
+AE0045,Steven,Duran,New Stephen,Agent,2024-10-02,AE0004,Operations,Team C
+AE0046,Cheryl,Buchanan,New Todd,Agent,2024-06-08,AE0004,Operations,Team C
+AE0047,Jason,Cooper,New Stephen,Agent,2025-06-25,AE0004,Operations,Team C
+AE0048,George,Shannon,New Stephen,Agent,2024-08-23,AE0004,Operations,Team C
+AE0049,Ryan,Cross,New Stephen,Agent,2025-07-18,AE0005,Operations,Team A
+AE0050,John,Moody,New Todd,Agent,2024-04-10,AE0005,Operations,Team A
+AE0051,Nicole,Diaz,New Stephen,Agent,2025-02-25,AE0005,Operations,Team A
+AE0052,Jill,Garcia,New Stephen,Agent,2025-02-11,AE0005,Operations,Team A
+AE0053,Edward,Peters,New Todd,Agent,2025-10-26,AE0005,Operations,Team A
+AE0054,Barbara,Day,New Todd,Agent,2024-05-11,AE0005,Operations,Team A
+AE0055,Keith,Woodward,New Todd,Agent,2024-10-03,AE0005,Operations,Team A
+AE0056,Chelsea,Meyers,New Stephen,Agent,2025-11-15,AE0005,Operations,Team A
+AE0057,Jessica,Dorsey,New Todd,Agent,2025-02-01,AE0005,Operations,Team A
+AE0058,Willie,Werner,New Todd,Agent,2024-01-27,AE0005,Operations,Team A
+AE0059,Wanda,Neal,New Todd,Agent,2024-05-10,AE0005,Operations,Team A
+AE0060,Diane,Nguyen,New Stephen,Agent,2024-04-18,AE0005,Operations,Team A
+AE0061,Richard,Johns,New Stephen,Agent,2024-02-08,AE0005,Operations,Team A
+AE0062,John,Dawson,New Todd,Agent,2024-06-28,AE0005,Operations,Team A
+AE0063,Samantha,Greene,New Todd,Agent,2025-04-26,AE0006,Operations,Team C
+AE0064,Caitlin,Smith,New Todd,Agent,2024-05-27,AE0006,Operations,Team C
+AE0065,Kimberly,Brown,New Stephen,Agent,2025-01-31,AE0006,Operations,Team C
+AE0066,Elizabeth,Simmons,New Stephen,Agent,2024-12-25,AE0006,Operations,Team C
+AE0067,Bryan,Ali,New Todd,Agent,2024-01-19,AE0006,Operations,Team C
+AE0068,Lisa,Robinson,New Stephen,Agent,2025-02-10,AE0006,Operations,Team C
+AE0069,Daniel,Simmons,New Stephen,Agent,2024-02-08,AE0006,Operations,Team C
+AE0070,Jennifer,Brown,New Stephen,Agent,2025-03-19,AE0006,Operations,Team C
+AE0071,Bruce,Haas,New Stephen,Agent,2025-02-08,AE0006,Operations,Team C
+AE0072,Toni,King,New Todd,Agent,2024-08-17,AE0006,Operations,Team C
+AE0073,John,Reynolds,New Todd,Agent,2024-10-25,AE0006,Operations,Team C
+AE0074,William,Martin,New Stephen,Agent,2025-10-07,AE0006,Operations,Team C
+AE0075,Alan,Macdonald,New Stephen,Agent,2024-11-28,AE0006,Operations,Team C
+AE0076,Samuel,Lee,New Todd,Agent,2024-12-03,AE0006,Operations,Team C
+AE0077,Timothy,Terry,New Stephen,Agent,2025-11-16,AE0007,Operations,Team B
+AE0078,Mary,Weiss,New Stephen,Agent,2025-12-14,AE0007,Operations,Team B
+AE0079,Ian,Castillo,New Stephen,Agent,2024-01-15,AE0007,Operations,Team B
+AE0080,Courtney,Lucas,New Stephen,Agent,2025-06-30,AE0007,Operations,Team B
+AE0081,Susan,Davis,New Stephen,Agent,2025-01-22,AE0007,Operations,Team B
+AE0082,Daniel,Golden,New Stephen,Agent,2024-02-15,AE0007,Operations,Team B
+AE0083,Sarah,Malone,New Todd,Agent,2024-05-08,AE0007,Operations,Team B
+AE0084,Mary,Williamson,New Todd,Agent,2024-07-18,AE0007,Operations,Team B
+AE0085,Amy,Harper,New Todd,Agent,2025-08-03,AE0007,Operations,Team B
+AE0086,James,Kelly,New Todd,Agent,2024-02-03,AE0007,Operations,Team B
+AE0087,Linda,Holt,New Stephen,Agent,2024-04-02,AE0007,Operations,Team B
+AE0088,Brittany,Cantrell,New Todd,Agent,2024-09-10,AE0007,Operations,Team B
+AE0089,Angelica,White,New Stephen,Agent,2024-05-09,AE0007,Operations,Team B
+AE0090,Ashley,Gardner,New Todd,Agent,2025-03-19,AE0007,Operations,Team B
+AE0091,Sara,Hall,New Stephen,Agent,2024-02-01,AE0008,Operations,Team B
+AE0092,Kathleen,Johnston,New Stephen,Agent,2025-12-12,AE0008,Operations,Team B
+AE0093,Wayne,Martin,New Stephen,Agent,2024-07-26,AE0008,Operations,Team B
+AE0094,Valerie,Cooper,New Stephen,Agent,2024-02-22,AE0008,Operations,Team B
+AE0095,Linda,Thompson,New Stephen,Agent,2025-10-24,AE0008,Operations,Team B
+AE0096,Connie,Fernandez,New Todd,Agent,2025-05-25,AE0008,Operations,Team B
+AE0097,Michael,Moreno,New Stephen,Agent,2025-06-11,AE0008,Operations,Team B
+AE0098,Leah,Meyers,New Todd,Agent,2024-07-10,AE0008,Operations,Team B
+AE0099,Sherri,Reynolds,New Todd,Agent,2025-04-18,AE0008,Operations,Team B
+AE0100,Mark,Espinoza,New Stephen,Agent,2024-07-13,AE0008,Operations,Team B
+AE0101,Roberto,Bauer,New Stephen,Agent,2025-12-11,AE0008,Operations,Team B
+AE0102,Jeremy,Mullen,New Stephen,Agent,2024-10-03,AE0008,Operations,Team B
+AE0103,Karen,Morris,New Stephen,Agent,2025-07-16,AE0008,Operations,Team B
+AE0104,William,Garrett,New Stephen,Agent,2024-07-28,AE0008,Operations,Team B
+AE0105,Roger,Nguyen,New Todd,Agent,2024-09-20,AE0009,Operations,Team C
+AE0106,Catherine,Allen,New Stephen,Agent,2024-09-02,AE0009,Operations,Team C
+AE0107,Kristi,Stone,New Stephen,Agent,2025-12-03,AE0009,Operations,Team C
+AE0108,Vincent,Rowe,New Stephen,Agent,2024-01-05,AE0009,Operations,Team C
+AE0109,Susan,Watkins,New Stephen,Agent,2024-11-15,AE0009,Operations,Team C
+AE0110,Heather,Jackson,New Todd,Agent,2024-09-07,AE0009,Operations,Team C
+AE0111,James,Woodward,New Stephen,Agent,2024-03-02,AE0009,Operations,Team C
+AE0112,Scott,Weeks,New Stephen,Agent,2024-11-27,AE0009,Operations,Team C
+AE0113,Sarah,Hamilton,New Todd,Agent,2025-05-27,AE0009,Operations,Team C
+AE0114,David,Harmon,New Todd,Agent,2025-05-04,AE0009,Operations,Team C
+AE0115,Eric,Raymond,New Stephen,Agent,2024-08-25,AE0009,Operations,Team C
+AE0116,David,Chang,New Stephen,Agent,2024-09-18,AE0009,Operations,Team C
+AE0117,Joshua,Patrick,New Todd,Agent,2025-08-05,AE0009,Operations,Team C
+AE0118,Mark,Bauer,New Stephen,Agent,2024-10-20,AE0009,Operations,Team C
+AE0119,Todd,Leonard,New Stephen,Agent,2025-11-25,AE0010,Operations,Team A
+AE0120,Marilyn,Williams,New Todd,Agent,2025-10-01,AE0010,Operations,Team A
+AE0121,Charles,Baker,New Todd,Agent,2025-02-08,AE0010,Operations,Team A
+AE0122,Donna,Coleman,New Stephen,Agent,2025-04-16,AE0010,Operations,Team A
+AE0123,Joshua,Taylor,New Todd,Agent,2024-08-31,AE0010,Operations,Team A
+AE0124,Daniel,Walker,New Stephen,Agent,2024-06-18,AE0010,Operations,Team A
+AE0125,Scott,Mcconnell,New Todd,Agent,2024-05-05,AE0010,Operations,Team A
+AE0126,Robert,Rice,New Stephen,Agent,2024-08-19,AE0010,Operations,Team A
+AE0127,Jason,Taylor,New Todd,Agent,2025-11-02,AE0010,Operations,Team A
+AE0128,Samantha,Leonard,New Stephen,Agent,2025-06-20,AE0010,Operations,Team A
+AE0129,John,Webster,New Stephen,Agent,2025-12-27,AE0010,Operations,Team A
+AE0130,John,Gutierrez,New Stephen,Agent,2025-04-25,AE0010,Operations,Team A
+AE0131,Jessica,Morgan,New Todd,Agent,2024-08-05,AE0010,Operations,Team A
+AE0132,Andrea,Horn,New Todd,Agent,2025-09-26,AE0010,Operations,Team A
+AE0133,Jessica,Fernandez,New Todd,Agent,2025-12-20,AE0011,Operations,Team C
+AE0134,Debra,Gallagher,New Stephen,Agent,2024-09-03,AE0011,Operations,Team C
+AE0135,Courtney,Taylor,New Stephen,Agent,2024-08-10,AE0011,Operations,Team C
+AE0136,Patricia,Brown,New Todd,Agent,2025-06-29,AE0011,Operations,Team C
+AE0137,Katherine,Simmons,New Todd,Agent,2024-11-06,AE0011,Operations,Team C
+AE0138,Mark,Walsh,New Stephen,Agent,2025-01-20,AE0011,Operations,Team C
+AE0139,Eric,Esparza,New Todd,Agent,2025-07-06,AE0011,Operations,Team C
+AE0140,Daniel,Stanley,New Stephen,Agent,2025-11-04,AE0011,Operations,Team C
+AE0141,Matthew,Ferguson,New Stephen,Agent,2025-06-12,AE0011,Operations,Team C
+AE0142,Matthew,Pitts,New Todd,Agent,2025-08-07,AE0011,Operations,Team C
+AE0143,Kayla,Mcguire,New Todd,Agent,2024-09-02,AE0011,Operations,Team C
+AE0144,Sherry,Sloan,New Todd,Agent,2025-05-15,AE0011,Operations,Team C
+AE0145,Martin,Butler,New Todd,Agent,2025-03-26,AE0011,Operations,Team C
+AE0146,Wendy,Blair,New Todd,Agent,2025-11-16,AE0011,Operations,Team C
+AE0147,Amber,Perkins,New Stephen,Agent,2024-08-28,AE0012,Operations,Team D
+AE0148,Mark,Soto,New Todd,Agent,2025-09-22,AE0012,Operations,Team D
+AE0149,Elizabeth,Price,New Stephen,Agent,2025-09-14,AE0012,Operations,Team D
+AE0150,Trevor,Hall,New Stephen,Agent,2024-03-26,AE0012,Operations,Team D
+AE0151,Alejandra,Martinez,New Todd,Agent,2025-06-06,AE0012,Operations,Team D
+AE0152,James,Marsh,New Stephen,Agent,2024-11-28,AE0012,Operations,Team D
+AE0153,Kathy,Alvarado,New Stephen,Agent,2024-05-15,AE0012,Operations,Team D
+AE0154,Laurie,Browning,New Stephen,Agent,2025-05-01,AE0012,Operations,Team D
+AE0155,Christopher,Archer,New Todd,Agent,2025-05-15,AE0012,Operations,Team D
+AE0156,Jessica,Cole,New Stephen,Agent,2024-04-04,AE0012,Operations,Team D
+AE0157,Gregory,Cooper,New Stephen,Agent,2025-02-06,AE0012,Operations,Team D
+AE0158,David,Combs,New Stephen,Agent,2025-12-26,AE0012,Operations,Team D
+AE0159,Christopher,York,New Stephen,Agent,2025-06-02,AE0012,Operations,Team D
+AE0160,Katelyn,Drake,New Stephen,Agent,2025-04-22,AE0012,Operations,Team D
+AE0161,Kelly,Howard,New Stephen,Agent,2025-01-12,AE0013,Operations,Team B
+AE0162,Randy,Wilson,New Todd,Agent,2024-09-07,AE0013,Operations,Team B
+AE0163,Lisa,Hunt,New Todd,Agent,2025-04-27,AE0013,Operations,Team B
+AE0164,Kelly,Mathis,New Stephen,Agent,2024-11-06,AE0013,Operations,Team B
+AE0165,Zachary,Clark,New Stephen,Agent,2025-12-28,AE0013,Operations,Team B
+AE0166,Michael,Medina,New Todd,Agent,2025-09-24,AE0013,Operations,Team B
+AE0167,Thomas,Cruz,New Stephen,Agent,2024-10-23,AE0013,Operations,Team B
+AE0168,Bradley,Johnson,New Todd,Agent,2024-11-25,AE0013,Operations,Team B
+AE0169,Mary,Steele,New Todd,Agent,2024-10-08,AE0013,Operations,Team B
+AE0170,Michelle,Berger,New Stephen,Agent,2025-03-27,AE0013,Operations,Team B
+AE0171,Brenda,Perry,New Todd,Agent,2024-09-26,AE0013,Operations,Team B
+AE0172,Jennifer,Warren,New Stephen,Agent,2024-03-10,AE0013,Operations,Team B
+AE0173,Brenda,Mckinney,New Todd,Agent,2024-09-02,AE0013,Operations,Team B
+AE0174,Scott,Hansen,New Todd,Agent,2024-04-28,AE0013,Operations,Team B
+AE0175,Allison,Gutierrez,New Todd,Agent,2024-10-02,AE0014,Operations,Team D
+AE0176,Luis,Robinson,New Todd,Agent,2024-11-11,AE0014,Operations,Team D
+AE0177,Brad,Frye,New Stephen,Agent,2025-10-02,AE0014,Operations,Team D
+AE0178,Leah,Walton,New Stephen,Agent,2024-10-03,AE0014,Operations,Team D
+AE0179,Andrew,Lopez,New Todd,Agent,2024-04-27,AE0014,Operations,Team D
+AE0180,Joann,Sanchez,New Stephen,Agent,2025-08-10,AE0014,Operations,Team D
+AE0181,Amy,Wells,New Stephen,Agent,2024-03-08,AE0014,Operations,Team D
+AE0182,Brent,Farley,New Todd,Agent,2024-05-24,AE0014,Operations,Team D
+AE0183,Nicole,Hahn,New Todd,Agent,2025-04-24,AE0014,Operations,Team D
+AE0184,Danielle,Shah,New Todd,Agent,2024-07-04,AE0014,Operations,Team D
+AE0185,Lee,Carter,New Todd,Agent,2024-10-10,AE0014,Operations,Team D
+AE0186,Brian,Smith,New Stephen,Agent,2025-04-11,AE0014,Operations,Team D
+AE0187,Mark,Boyd,New Todd,Agent,2025-09-27,AE0014,Operations,Team D
+AE0188,Tonya,Miller,New Todd,Agent,2025-06-19,AE0014,Operations,Team D
+AE0189,Cassandra,Hoffman,New Stephen,Agent,2025-07-31,AE0015,Operations,Team D
+AE0190,David,Carrillo,New Stephen,Agent,2024-12-13,AE0015,Operations,Team D
+AE0191,Alexander,Castaneda,New Todd,Agent,2024-03-01,AE0015,Operations,Team D
+AE0192,Rachel,Patterson,New Todd,Agent,2024-06-10,AE0015,Operations,Team D
+AE0193,Garrett,Powell,New Todd,Agent,2024-06-11,AE0015,Operations,Team D
+AE0194,Nicholas,Smith,New Todd,Agent,2025-07-06,AE0015,Operations,Team D
+AE0195,Matthew,Poole,New Todd,Agent,2024-06-25,AE0015,Operations,Team D
+AE0196,Max,Oconnor,New Todd,Agent,2024-03-21,AE0015,Operations,Team D
+AE0197,Randall,Rios,New Todd,Agent,2025-11-02,AE0015,Operations,Team D
+AE0198,Jill,Jacobs,New Stephen,Agent,2025-12-05,AE0015,Operations,Team D
+AE0199,Phillip,Burke,New Todd,Agent,2024-06-01,AE0015,Operations,Team D
+AE0200,Christian,Castillo,New Stephen,Agent,2025-02-16,AE0015,Operations,Team D
+AE0201,Aaron,Mccann,New Todd,Agent,2024-02-14,AE0015,Operations,Team D
+AE0202,Omar,Burke,New Todd,Agent,2025-04-15,AE0015,Operations,Team D
+AE0203,Dale,Hughes,New Stephen,Agent,2024-06-21,AE0016,Operations,Team A
+AE0204,Stephanie,Lee,New Stephen,Agent,2025-02-02,AE0016,Operations,Team A
+AE0205,Devin,Robles,New Stephen,Agent,2024-08-02,AE0016,Operations,Team A
+AE0206,Stephen,Martin,New Stephen,Agent,2025-08-11,AE0016,Operations,Team A
+AE0207,Brianna,Lin,New Stephen,Agent,2025-03-12,AE0016,Operations,Team A
+AE0208,Gregory,Anderson,New Stephen,Agent,2024-03-15,AE0016,Operations,Team A
+AE0209,Jason,Ray,New Stephen,Agent,2024-07-10,AE0016,Operations,Team A
+AE0210,Sarah,Simon,New Stephen,Agent,2024-02-12,AE0016,Operations,Team A
+AE0211,Ashley,Fox,New Todd,Agent,2025-03-10,AE0016,Operations,Team A
+AE0212,Elizabeth,Allen,New Stephen,Agent,2024-03-16,AE0016,Operations,Team A
+AE0213,Marisa,Phelps,New Stephen,Agent,2025-08-22,AE0016,Operations,Team A
+AE0214,Rebecca,Koch,New Todd,Agent,2025-06-20,AE0016,Operations,Team A
+AE0215,Shawna,Garcia,New Todd,Agent,2024-07-02,AE0016,Operations,Team A
+AE0216,John,Smith,New Stephen,Agent,2025-12-20,AE0016,Operations,Team A
+AE0217,Sara,Adams,New Todd,Agent,2024-01-25,AE0017,Operations,Team A
+AE0218,Lisa,Jones,New Todd,Agent,2024-12-01,AE0017,Operations,Team A
+AE0219,Colleen,Carrillo,New Stephen,Agent,2024-05-12,AE0017,Operations,Team A
+AE0220,Catherine,Dominguez,New Stephen,Agent,2024-10-23,AE0017,Operations,Team A
+AE0221,April,Henry,New Stephen,Agent,2025-01-10,AE0017,Operations,Team A
+AE0222,Beth,Charles,New Todd,Agent,2025-01-21,AE0017,Operations,Team A
+AE0223,Austin,Thomas,New Todd,Agent,2025-08-31,AE0017,Operations,Team A
+AE0224,Norma,Pearson,New Stephen,Agent,2024-09-30,AE0017,Operations,Team A
+AE0225,Christopher,Ford,New Todd,Agent,2024-03-27,AE0017,Operations,Team A
+AE0226,Jeffrey,Reed,New Stephen,Agent,2024-08-25,AE0017,Operations,Team A
+AE0227,Thomas,Levine,New Todd,Agent,2025-12-07,AE0017,Operations,Team A
+AE0228,Stacey,Smith,New Stephen,Agent,2025-09-22,AE0017,Operations,Team A
+AE0229,Jamie,Horne,New Stephen,Agent,2024-11-03,AE0017,Operations,Team A
+AE0230,Andrea,Perry,New Todd,Agent,2025-04-06,AE0017,Operations,Team A
+AE0231,Lisa,Johnson,New Stephen,Agent,2024-09-02,AE0018,Operations,Team B
+AE0232,Gary,Warner,New Stephen,Agent,2024-04-25,AE0018,Operations,Team B
+AE0233,Gregory,Lewis,New Stephen,Agent,2025-05-03,AE0018,Operations,Team B
+AE0234,Colin,Baker,New Stephen,Agent,2024-03-31,AE0018,Operations,Team B
+AE0235,Marissa,Wilson,New Stephen,Agent,2024-08-05,AE0018,Operations,Team B
+AE0236,David,Cantu,New Todd,Agent,2025-09-28,AE0018,Operations,Team B
+AE0237,Wayne,Harvey,New Stephen,Agent,2025-08-21,AE0018,Operations,Team B
+AE0238,Jacqueline,Harrell,New Todd,Agent,2025-01-05,AE0018,Operations,Team B
+AE0239,Dawn,Simmons,New Stephen,Agent,2024-02-28,AE0018,Operations,Team B
+AE0240,Tracy,Walker,New Todd,Agent,2025-12-22,AE0018,Operations,Team B
+AE0241,Shelly,Sandoval,New Stephen,Agent,2025-05-17,AE0018,Operations,Team B
+AE0242,Jacob,Kerr,New Stephen,Agent,2024-08-01,AE0018,Operations,Team B
+AE0243,Jeffery,Smith,New Stephen,Agent,2025-10-17,AE0018,Operations,Team B
+AE0244,Patrick,Martin,New Todd,Agent,2024-04-09,AE0018,Operations,Team B
+AE0245,Joseph,Evans,New Stephen,Agent,2024-06-22,AE0019,Operations,Team D
+AE0246,Jose,Rogers,New Todd,Agent,2025-02-13,AE0019,Operations,Team D
+AE0247,Adam,White,New Todd,Agent,2025-05-27,AE0019,Operations,Team D
+AE0248,Jessica,Williamson,New Todd,Agent,2025-08-18,AE0019,Operations,Team D
+AE0249,Pamela,Fields,New Stephen,Agent,2025-07-20,AE0019,Operations,Team D
+AE0250,Don,Mcclure,New Todd,Agent,2024-02-12,AE0019,Operations,Team D
+AE0251,Alicia,Wilkinson,New Todd,Agent,2025-11-28,AE0019,Operations,Team D
+AE0252,Kristopher,Odom,New Todd,Agent,2024-04-16,AE0019,Operations,Team D
+AE0253,Brady,Perez,New Stephen,Agent,2024-04-13,AE0019,Operations,Team D
+AE0254,Kevin,Tucker,New Todd,Agent,2024-08-19,AE0019,Operations,Team D
+AE0255,Jeremy,Payne,New Stephen,Agent,2025-09-06,AE0019,Operations,Team D
+AE0256,Roberto,Morales,New Todd,Agent,2025-11-24,AE0019,Operations,Team D
+AE0257,Christopher,Griffith,New Todd,Agent,2024-07-01,AE0019,Operations,Team D
+AE0258,Amy,Robbins,New Todd,Agent,2025-08-14,AE0019,Operations,Team D
+AE0259,Sarah,Stafford,New Stephen,Agent,2024-10-25,AE0020,Operations,Team A
+AE0260,Jennifer,Yoder,New Stephen,Agent,2024-11-08,AE0020,Operations,Team A
+AE0261,Jason,Conner,New Todd,Agent,2025-12-06,AE0020,Operations,Team A
+AE0262,Tabitha,White,New Stephen,Agent,2025-03-18,AE0020,Operations,Team A
+AE0263,Steven,Clark,New Todd,Agent,2024-08-05,AE0020,Operations,Team A
+AE0264,Patricia,Gillespie,New Todd,Agent,2024-11-16,AE0020,Operations,Team A
+AE0265,William,Hernandez,New Todd,Agent,2024-07-21,AE0020,Operations,Team A
+AE0266,Phillip,Howard,New Stephen,Agent,2024-07-09,AE0020,Operations,Team A
+AE0267,Adam,Webb,New Todd,Agent,2024-05-03,AE0020,Operations,Team A
+AE0268,Sandra,Baker,New Todd,Agent,2024-08-04,AE0020,Operations,Team A
+AE0269,Troy,Dixon,New Stephen,Agent,2025-06-03,AE0020,Operations,Team A
+AE0270,Larry,Williams,New Todd,Agent,2024-05-06,AE0020,Operations,Team A
+AE0271,Danielle,Smith,New Todd,Agent,2024-03-18,AE0020,Operations,Team A
+AE0272,Jennifer,Foley,New Todd,Agent,2025-11-05,AE0020,Operations,Team A
+AE0273,Steven,Richardson,New Stephen,Agent,2025-11-30,AE0021,Operations,Team B
+AE0274,Jason,Atkinson,New Stephen,Agent,2025-09-04,AE0021,Operations,Team B
+AE0275,Mario,Davis,New Todd,Agent,2024-08-24,AE0021,Operations,Team B
+AE0276,Jimmy,Burns,New Stephen,Agent,2025-08-10,AE0021,Operations,Team B
+AE0277,Todd,Duffy,New Todd,Agent,2025-01-26,AE0021,Operations,Team B
+AE0278,Renee,Burgess,New Stephen,Agent,2024-07-13,AE0021,Operations,Team B
+AE0279,Tyler,Moore,New Todd,Agent,2024-01-07,AE0021,Operations,Team B
+AE0280,Curtis,Jones,New Todd,Agent,2025-07-05,AE0021,Operations,Team B
+AE0281,Bryan,Holland,New Todd,Agent,2024-12-08,AE0021,Operations,Team B
+AE0282,Russell,Johnson,New Todd,Agent,2025-10-14,AE0021,Operations,Team B
+AE0283,Christopher,Ray,New Stephen,Agent,2025-01-15,AE0021,Operations,Team B
+AE0284,Taylor,Jones,New Stephen,Agent,2024-08-27,AE0021,Operations,Team B
+AE0285,Michael,Stephenson,New Todd,Agent,2025-07-13,AE0021,Operations,Team B
+AE0286,Steven,Mahoney,New Stephen,Agent,2024-01-07,AE0021,Operations,Team B

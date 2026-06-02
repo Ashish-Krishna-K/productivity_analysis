@@ -36,4 +36,4 @@ activities_list = [
 ]
 
 activities_df = pd.DataFrame(activities_list)
-activities_df.to_csv(OUTPUT_PATH)
+activities_df.to_csv(OUTPUT_PATH, index=False)
