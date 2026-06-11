@@ -5,7 +5,6 @@ import pandas as pd
 from faker import Faker
 
 MANAGER_COUNT = 20
-LOCATIONS = ["City1", "City2"]
 AGENT_START = datetime.date(2024, 1, 1)
 AGENT_END = datetime.date(2025, 12, 31)
 TRAINER_AND_AUDITOR_START = datetime.date(2022, 1, 1)
@@ -28,6 +27,7 @@ class EmployeeGenerator:
         "team",
     ]
 
+    # Generic manager_id for all managers
     ops_id = "AE0001"
 
     roles = ["Agent", "Trainer", "Auditor", "Manager"]
@@ -45,6 +45,7 @@ class EmployeeGenerator:
     def __init__(self, locations_count):
         self.fake = Faker()
         self.locations = [self.fake.city() for _ in range(locations_count)]
+        # counter used for employee_id
         self.id_increment = 2
 
     def _randomize_team_sizes(self, count):
@@ -72,6 +73,7 @@ class EmployeeGenerator:
 
     def generate_managers(self, count, start_date, end_date):
         managers_list = []
+        # training manager
         managers_list.append(
             {
                 "employee_id": f"AE{str(self.id_increment).zfill(4)}",
@@ -86,6 +88,7 @@ class EmployeeGenerator:
             }
         )
         self.id_increment += 1
+        # quality manager
         managers_list.append(
             {
                 "employee_id": f"AE{str(self.id_increment).zfill(4)}",
@@ -100,6 +103,7 @@ class EmployeeGenerator:
             }
         )
         self.id_increment += 1
+        # operations department managers
         rand_team_sizes = self._randomize_team_sizes(count - 2)
         teams_list = [
             team for team, size in rand_team_sizes.items() for _ in range(size)
