@@ -1,0 +1,21 @@
+import pandas as pd
+
+from python.utils.db_ops import DBOperator
+
+
+class DataLoader:
+    def __init__(self):
+        self.db = DBOperator()
+
+    def load_csv(self, csv_path):
+        return pd.read_csv(csv_path)
+
+    def load_sql(self, df, schema_name, table_name):
+        df.to_sql(
+            table_name,
+            schema=schema_name,
+            con=self.db.get_engine(),
+            if_exists="delete_rows",
+            index=False,
+        )
+        return self.db.get_total_rows_in_table(schema_name, table_name)
