@@ -30,3 +30,4 @@ class DBOperator:
         query = text(f"TRUNCATE TABLE {schema_name}.{table_name}")
         with self.engine.connect() as conn:
             conn.execute(query)
+            conn.commit()
