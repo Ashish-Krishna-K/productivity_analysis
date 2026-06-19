@@ -10,7 +10,9 @@ class DataLoader:
     def load_csv(self, csv_path):
         return pd.read_csv(csv_path)
 
-    def load_sql(self, df, schema_name, table_name):
+    def load_sql(self, df, schema_name, table_name, should_clear_table):
+        if should_clear_table:
+            self.db.clear_table(schema_name, table_name)
         df.to_sql(
             table_name,
             schema=schema_name,
