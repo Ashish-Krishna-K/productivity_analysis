@@ -15,7 +15,7 @@ class DataLoader:
             table_name,
             schema=schema_name,
             con=self.db.get_engine(),
-            if_exists="delete_rows",
+            if_exists="append",
             index=False,
         )
         return self.db.get_total_rows_in_table(schema_name, table_name)
