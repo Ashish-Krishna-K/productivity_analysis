@@ -25,3 +25,8 @@ class DBOperator:
         with self.engine.connect() as conn:
             result = conn.execute(query)
             return result.scalar_one_or_none()
+
+    def clear_table(self, schema_name, table_name):
+        query = text(f"TRUNCATE TABLE {schema_name}.{table_name}")
+        with self.engine.connect() as conn:
+            conn.execute(query)
