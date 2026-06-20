@@ -11,7 +11,7 @@ TRAINER_AND_AUDITOR_START = datetime.date(2022, 1, 1)
 TRAINER_AND_AUDITOR_END = datetime.date(2024, 12, 31)
 MANAGER_START = datetime.date(2020, 1, 1)
 MANAGER_END = datetime.date(2021, 12, 31)
-OUTPUT_PATH = "data/generated/employee_list.csv"
+OUTPUT_PATH = "data/employee_list.csv"
 
 
 class EmployeeGenerator:
@@ -206,7 +206,7 @@ final_emp_list = (
         manager=quality_manager,
     )
     + generator.generate_agents(
-        count=15,
+        count=10,
         start_date=AGENT_START,
         end_date=AGENT_END,
         manager_list=team_leads,
