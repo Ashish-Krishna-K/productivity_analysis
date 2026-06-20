@@ -21,6 +21,9 @@ reporting, SQL, Power BI, dimensional modeling, and workflow analysis
 portfolio projects.
 
 Generation is deterministic through the use of a fixed random seed.
+
+Future plans -
+    1. Implement rework of backlog and abrt items
 """
 
 import datetime
@@ -93,10 +96,10 @@ agnt_dur_mapping = {
     activities_dict["expiring_lines"]: (600, 900),
 }
 audit_dur_mapping = {
-    activities_dict["scanned_docs"]: (60, 120),
-    activities_dict["data_entry"]: (120, 180),
-    activities_dict["exceptions_processing"]: (180, 300),
-    activities_dict["expiring_lines"]: (300, 360),
+    activities_dict["scanned_docs"]: (30, 60),
+    activities_dict["data_entry"]: (60, 120),
+    activities_dict["exceptions_processing"]: (90, 180),
+    activities_dict["expiring_lines"]: (150, 180),
 }
 
 # creating a list of activity_id of activities that can potentially be audited
@@ -241,13 +244,12 @@ def create_agent_task(task_id_cntr, act_id, agent_id, perf_factor, current_times
 
 
 def create_audit_task(
-    auditor_id, act_id, perf_factor, task, auditor_nxt_avail, shift_end
+    auditor_id, act_id, perf_factor, task, auditor_nxt_avail, requested_start
 ):
     """
     Create a simulated audit review task.
 
-    Audit tasks are generated from completed production tasks and are
-    assigned to auditors using a round-robin allocation strategy.
+    Audit tasks are generated from completed production tasks.
     Auditor availability is respected to prevent overlapping work.
 
     Args:
@@ -266,20 +268,13 @@ def create_audit_task(
         auditor_nxt_avail (dict):
             Mapping of auditor ID to next available timestamp.
 
-        shift_end (timestamp):
-            The Shift end time to ensure no tasks are started beyond shift end time.
+        requested_start(timestamp):
+            The timestamp at which the task arrived at the queue.
 
     Returns:
         dict:
             Audit task record.
     """
-
-    # task should be presented to auditor after a slight delay from the agent task end
-    review_delay = pd.to_timedelta(
-        random.randint(5, 10),
-        unit="m",
-    )
-    requested_start = task["task_end"] + review_delay
 
     # ensuring audit task will not begin while the auditor is currently engaged in an
     # audit
@@ -288,10 +283,6 @@ def create_audit_task(
         auditor_nxt_avail[auditor_id],
     )
 
-    if actual_start >= shift_end:
-        return
-
-    # simulating a random processing duration after applying a tenure based modifier
     duration_range = audit_dur_mapping[task["activity_id"]]
     base_duration = random.randint(duration_range[0], duration_range[1])
     final_duration = int(base_duration * perf_factor)
@@ -306,7 +297,6 @@ def create_audit_task(
     # problematic auditors will have an elevated abort rate of 7.5% while other auditors will
     # have only 1% abort rate
     abrt_probability = 0.075 if auditor_id in problematic_employees_per_team else 0.01
-
     return {
         "task_id": task["task_id"],
         "user_id": auditor_id,
@@ -317,7 +307,7 @@ def create_audit_task(
     }
 
 
-def create_supervisor_task(manager_id, task, act_id, man_nxt_avail, shift_end):
+def create_supervisor_task(manager_id, task, act_id, man_nxt_avail, requested_start):
     """
     Create a simulated supervisor review task.
 
@@ -338,30 +328,19 @@ def create_supervisor_task(manager_id, task, act_id, man_nxt_avail, shift_end):
         man_nxt_avail (dict):
             Mapping of manager ID to next available timestamp.
 
-        shift_end (timestamp):
-            The Shift end time to ensure no tasks are started beyond shift end time.
+        requested_start(timestamp):
+            The timestamp at which the task arrived at the queue.
 
     Returns:
         dict:
             Supervisor review task record.
     """
 
-    # task should be presented to the manager after a slight delay from the agent task end
-    # a shorter delay duration as these items are escalations and are time-sensitive
-    review_delay = pd.to_timedelta(
-        random.randint(1, 2),
-        unit="m",
-    )
-    requested_start = task["task_end"] + review_delay
-
     # ensuring task will not begin while the manager is currently engaged with an escalation
     actual_start = max(
         requested_start,
         man_nxt_avail[manager_id],
     )
-
-    if actual_start >= shift_end:
-        return
 
     duration_minutes = random.randint(30, 45)
 
@@ -412,6 +391,9 @@ def set_auditor_perf_factor(df, current_dt):
 # Main Data Generation Loop
 # -------------------------------------------------------------------------- #
 
+audit_backlog = []
+escalation_backlog = []
+
 for dt in pd.date_range(start=DATA_START_DATE, end=DATA_END_DATE):
     if dt.dayofweek >= 5:
         # Skip weekends
@@ -446,6 +428,8 @@ for dt in pd.date_range(start=DATA_START_DATE, end=DATA_END_DATE):
     escalation_dist = random.uniform(0.01, 0.02)
 
     daily_tasks = []
+    tasks_to_audit = []
+    tasks_to_escalate = []
 
     for row in agents_df.itertuples(index=False):
         emp_team = str(row.team)
@@ -490,6 +474,12 @@ for dt in pd.date_range(start=DATA_START_DATE, end=DATA_END_DATE):
             # advancing the current_time to the task_end time
             current_time_dt = agent_task["task_end"]
 
+            review_delay = pd.to_timedelta(random.randint(1, 5), unit="m")
+            next_item = {
+                "task": agent_task,
+                "arrival_time": agent_task["task_end"] + review_delay,
+            }
+
             if chosen_activity in activities_to_escalate:
                 # only 1-2% of total processed volume in a day will be escalated
                 # Aborted tasks will not get escalated
@@ -497,32 +487,77 @@ for dt in pd.date_range(start=DATA_START_DATE, end=DATA_END_DATE):
                     random.random() < escalation_dist
                     and agent_task["exit_cd"] == "RSLD"
                 ):
-                    selected_manager = random.choice(manager_mapping[emp_team])
-                    sup_task = create_supervisor_task(
-                        manager_id=selected_manager,
-                        task=agent_task,
-                        act_id=supervisor_review_id,
-                        man_nxt_avail=manager_next_available,
-                        shift_end=shift_end_dt,
-                    )
-                    if sup_task is not None:
-                        daily_tasks.append(sup_task)
+                    tasks_to_escalate.append(next_item)
             if chosen_activity in activities_to_audit:
                 # upto 30% of processed tasks will be audited
                 # aborted tasks will not arrive in audit queue
                 if random.random() < 0.3 and agent_task["exit_cd"] == "RSLD":
-                    selected_auditor = auditor_queue.popleft()
-                    audit_task = create_audit_task(
-                        auditor_id=selected_auditor,
-                        act_id=audit_review_id,
-                        perf_factor=auditor_perf_factor_map[selected_auditor],
-                        task=agent_task,
-                        auditor_nxt_avail=auditor_next_available,
-                        shift_end=shift_end_dt,
-                    )
-                    auditor_queue.append(selected_auditor)
-                    if audit_task is not None:
-                        daily_tasks.append(audit_task)
+                    tasks_to_audit.append(next_item)
+
+    tasks_to_audit.sort(key=lambda x: x["arrival_time"], reverse=True)
+    tasks_to_escalate.sort(key=lambda x: x["arrival_time"], reverse=True)
+
+    while len(tasks_to_audit) > 0:
+        audit_item = tasks_to_audit.pop()
+        task_to_audit = audit_item["task"]
+        arrival_time = audit_item["arrival_time"]
+
+        # selecting an auditor with the earliest next available time while ensuring
+        # shift end boundary is respected
+        selected_auditor = min(
+            (
+                auditor_id
+                for auditor_id, available_dt in auditor_next_available.items()
+                if available_dt < shift_end_dt
+            ),
+            key=lambda x: auditor_next_available[x],
+            default=None,
+        )
+        if selected_auditor is None:
+            audit_backlog.append(audit_item)
+            continue
+
+        audit_task = create_audit_task(
+            auditor_id=selected_auditor,
+            act_id=audit_review_id,
+            perf_factor=auditor_perf_factor_map[selected_auditor],
+            task=task_to_audit,
+            auditor_nxt_avail=auditor_next_available,
+            requested_start=arrival_time,
+        )
+
+        if audit_task is not None:
+            daily_tasks.append(audit_task)
+
+    while len(tasks_to_escalate) > 0:
+        escalation_item = tasks_to_escalate.pop()
+        escalated_task = escalation_item["task"]
+        arrival_time = escalation_item["arrival_time"]
+
+        # selecting a manager with the earliest next available time while ensuring
+        # shift end boundary is respected
+        selected_manager = min(
+            (
+                man_id
+                for man_id, avail_dt in manager_next_available.items()
+                if avail_dt < shift_end_dt
+            ),
+            key=lambda x: manager_next_available[x],
+            default=None,
+        )
+        if selected_manager is None:
+            escalation_backlog.append(escalation_item)
+            continue
+
+        sup_task = create_supervisor_task(
+            manager_id=selected_manager,
+            task=escalated_task,
+            act_id=supervisor_review_id,
+            man_nxt_avail=manager_next_available,
+            requested_start=arrival_time,
+        )
+        if sup_task is not None:
+            daily_tasks.append(sup_task)
 
     daily_tasks_df = pd.DataFrame(daily_tasks)
     daily_tasks_df.to_csv(output_path, index=False)
