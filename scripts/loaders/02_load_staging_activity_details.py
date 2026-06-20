@@ -1,4 +1,4 @@
-from python.utils.dataloader import DataLoader
+from scripts.utils.dataloader import DataLoader
 
 CSV_PATH = "data/activities_list.csv"
 SCHEMA_NAME = "staging"

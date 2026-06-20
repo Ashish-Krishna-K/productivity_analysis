@@ -1,6 +1,6 @@
 import pandas as pd
 
-from python.utils.db_ops import DBOperator
+from scripts.utils.db_ops import DBOperator
 
 
 class DataLoader:

@@ -1,6 +1,6 @@
 from pathlib import Path
 
-from python.utils.dataloader import DataLoader
+from scripts.utils.dataloader import DataLoader
 
 CSV_FOLDER = Path("data/prod")
 SCHEMA_NAME = "staging"
