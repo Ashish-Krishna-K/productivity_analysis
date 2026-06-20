@@ -1,7 +1,0 @@
-activity_id,activity_name,activity_group
-ACT001,scanned_docs,processing
-ACT002,data_entry,processing
-ACT003,exceptions_processing,exception_handling
-ACT004,expiring_lines,exception_handling
-ACT005,supervisor_review,escalations
-ACT006,audit_review,quality
