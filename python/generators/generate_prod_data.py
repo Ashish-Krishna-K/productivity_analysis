@@ -35,10 +35,10 @@ import pandas as pd
 # -------------------------------------------------------------------------- #
 
 # Init global constants
-EMPLOYEE_LIST_CSV_PATH = "data/generated/employee_list.csv"
-ACTIVITIES_LIST_CSV_PATH = "data/generated/activities_list.csv"
-OUTPUT_FOLDER_PATH = Path("data/generated/prod")
-VALIDATION_FOLDER_PATH = Path("data/generated/validation_metrics")
+EMPLOYEE_LIST_CSV_PATH = "data/employee_list.csv"
+ACTIVITIES_LIST_CSV_PATH = "data/activities_list.csv"
+OUTPUT_FOLDER_PATH = Path("data/prod")
+VALIDATION_FOLDER_PATH = Path("data/validation_metrics")
 
 DATA_START_DATE = datetime.datetime(2025, 1, 1)
 DATA_END_DATE = datetime.datetime(2025, 12, 31)
@@ -240,7 +240,9 @@ def create_agent_task(task_id_cntr, act_id, agent_id, perf_factor, current_times
     }
 
 
-def create_audit_task(auditor_id, act_id, perf_factor, task, auditor_nxt_avail):
+def create_audit_task(
+    auditor_id, act_id, perf_factor, task, auditor_nxt_avail, shift_end
+):
     """
     Create a simulated audit review task.
 
@@ -264,6 +266,9 @@ def create_audit_task(auditor_id, act_id, perf_factor, task, auditor_nxt_avail):
         auditor_nxt_avail (dict):
             Mapping of auditor ID to next available timestamp.
 
+        shift_end (timestamp):
+            The Shift end time to ensure no tasks are started beyond shift end time.
+
     Returns:
         dict:
             Audit task record.
@@ -282,6 +287,9 @@ def create_audit_task(auditor_id, act_id, perf_factor, task, auditor_nxt_avail):
         requested_start,
         auditor_nxt_avail[auditor_id],
     )
+
+    if actual_start >= shift_end:
+        return
 
     # simulating a random processing duration after applying a tenure based modifier
     duration_range = audit_dur_mapping[task["activity_id"]]
@@ -309,7 +317,7 @@ def create_audit_task(auditor_id, act_id, perf_factor, task, auditor_nxt_avail):
     }
 
 
-def create_supervisor_task(manager_id, task, act_id, man_nxt_avail):
+def create_supervisor_task(manager_id, task, act_id, man_nxt_avail, shift_end):
     """
     Create a simulated supervisor review task.
 
@@ -330,6 +338,9 @@ def create_supervisor_task(manager_id, task, act_id, man_nxt_avail):
         man_nxt_avail (dict):
             Mapping of manager ID to next available timestamp.
 
+        shift_end (timestamp):
+            The Shift end time to ensure no tasks are started beyond shift end time.
+
     Returns:
         dict:
             Supervisor review task record.
@@ -348,6 +359,9 @@ def create_supervisor_task(manager_id, task, act_id, man_nxt_avail):
         requested_start,
         man_nxt_avail[manager_id],
     )
+
+    if actual_start >= shift_end:
+        return
 
     duration_minutes = random.randint(30, 45)
 
@@ -489,8 +503,10 @@ for dt in pd.date_range(start=DATA_START_DATE, end=DATA_END_DATE):
                         task=agent_task,
                         act_id=supervisor_review_id,
                         man_nxt_avail=manager_next_available,
+                        shift_end=shift_end_dt,
                     )
-                    daily_tasks.append(sup_task)
+                    if sup_task is not None:
+                        daily_tasks.append(sup_task)
             if chosen_activity in activities_to_audit:
                 # upto 30% of processed tasks will be audited
                 # aborted tasks will not arrive in audit queue
@@ -502,9 +518,11 @@ for dt in pd.date_range(start=DATA_START_DATE, end=DATA_END_DATE):
                         perf_factor=auditor_perf_factor_map[selected_auditor],
                         task=agent_task,
                         auditor_nxt_avail=auditor_next_available,
+                        shift_end=shift_end_dt,
                     )
                     auditor_queue.append(selected_auditor)
-                    daily_tasks.append(audit_task)
+                    if audit_task is not None:
+                        daily_tasks.append(audit_task)
 
     daily_tasks_df = pd.DataFrame(daily_tasks)
     daily_tasks_df.to_csv(output_path, index=False)
