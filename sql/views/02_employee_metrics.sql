@@ -7,7 +7,6 @@ SELECT
     MIN(date_of_joining) AS date_of_joining,
     MIN(department) AS department,
     MIN(team) AS team,
-    MIN(tenure_bucket) AS tenure_bucket,
     COUNT(*) AS tasks_processed,
     SUM(duration_seconds)::NUMERIC / 3600 AS productive_hours,
     COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume,
@@ -18,6 +17,7 @@ SELECT
     (
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
     ) * 100 AS abort_rate,
+    COUNT(DISTINCT task_date) AS working_days_cnt
 FROM
     vw_combined_prod_table
 GROUP BY
