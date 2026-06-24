@@ -2,60 +2,49 @@
 SELECT
     COUNT(*) AS total_tasks_processed
 FROM
-    warehouse.fact_production;
+    vw_combined_prod_table;
 
 -- unique tasks processed in the year
 SELECT
     COUNT(DISTINCT task_id) AS unique_tasks_processed
 FROM
-    warehouse.fact_production;
+    vw_combined_prod_table;
 
 -- total tasks processed by month
 SELECT 
-    d.year as year,
-    d.month_num as month,
-    d.month_name as month_name,
-    COUNT(p.row_id) AS total_tasks_processed
+    year,
+    month_num AS month,
+    month_name,
+    COUNT(*) AS total_tasks_processed
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_dates d
-ON
-    p.task_date = d.date
+    vw_combined_prod_table
 GROUP BY
-    d.year,
-    d.month_num,
-    d.month_name
+    year,
+    month_num,
+    month_name
 ORDER BY
-    d.month_num;
+    year,
+    month_num;
 
 -- total tasks processed by activity
 SELECT 
-    a.activity_name as activity,
-    COUNT(p.row_id) AS total_tasks_processed
+    activity_name,
+    COUNT(*) AS total_tasks_processed
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_activities a
-USING
-    (activity_id)
+    vw_combined_prod_table
 GROUP BY
-    a.activity_name
+    activity_name
 ORDER BY
     total_tasks_processed DESC;
 
 -- total tasks processed by team
 SELECT 
-    e.team as team,
-    COUNT(p.row_id) AS total_tasks_processed
+    team,
+    COUNT(*) AS total_tasks_processed
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_employees e
-ON
-    p.user_id = e.employee_id
+    vw_combined_prod_table
 GROUP BY
-    e.team
+    team
 ORDER BY
     total_tasks_processed DESC;
 
@@ -63,54 +52,42 @@ ORDER BY
 SELECT
     ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
 FROM
-    warehouse.fact_production;
+    vw_combined_prod_table;
 
 -- total productive hours by month
 SELECT
-    d.year as year,
-    d.month_num as month,
-    d.month_name as month_name,
+    year,
+    month_num AS month,
+    month_name,
     ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_dates d
-ON
-    p.task_date = d.date
+    vw_combined_prod_table
 GROUP BY
-    d.year,
-    d.month_num,
-    d.month_name
+    year,
+    month_num,
+    month_name
 ORDER BY
-    d.month_num;
+    month;
 
 -- total productive hours by activity
 SELECT 
-    a.activity_name as activity,
+    activity_name,
     ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_activities a
-USING
-    (activity_id)
+    vw_combined_prod_table
 GROUP BY
-    a.activity_name
+    activity_name
 ORDER BY
     total_productive_hours DESC;
 
 -- total productive hours by team
 SELECT 
-    e.team as team,
+    team,
     ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_employees e
-ON
-    p.user_id = e.employee_id
+    vw_combined_prod_table
 GROUP BY
-    e.team
+    team
 ORDER BY
     total_productive_hours DESC;
 
@@ -118,54 +95,42 @@ ORDER BY
 SELECT
     ROUND(AVG(duration_seconds), 2) AS average_handling_time
 FROM
-    warehouse.fact_production;
+    vw_combined_prod_table;
 
 -- total AHT by month
 SELECT
-    d.year as year,
-    d.month_num as month,
-    d.month_name as month_name,
+    year,
+    month_num as month,
+    month_name,
     ROUND(AVG(duration_seconds), 2) AS average_handling_time
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_dates d
-ON
-    p.task_date = d.date
+    vw_combined_prod_table
 GROUP BY
-    d.year,
-    d.month_num,
-    d.month_name
+    year,
+    month_num,
+    month_name
 ORDER BY
-    d.month_num;
+    month;
 
 -- total AHT by activity
 SELECT 
-    a.activity_name as activity,
+    activity_name,
     ROUND(AVG(duration_seconds), 2) AS average_handling_time
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_activities a
-USING
-    (activity_id)
+    vw_combined_prod_table
 GROUP BY
-    a.activity_name
+    activity_name
 ORDER BY
     average_handling_time DESC;
 
 -- total AHT by team
 SELECT 
-    e.team as team,
+    team,
     ROUND(AVG(duration_seconds), 2) AS average_handling_time
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_employees e
-ON
-    p.user_id = e.employee_id
+    vw_combined_prod_table
 GROUP BY
-    e.team
+    team
 ORDER BY
     average_handling_time DESC;
 
@@ -175,60 +140,48 @@ SELECT
         COUNT(*) / (SUM(duration_seconds)::NUMERIC / 3600)
     , 2) AS tasks_per_hour
 FROM
-    warehouse.fact_production;
+    vw_combined_prod_table;
 
 -- total PPH by month
 SELECT
-    d.year as year,
-    d.month_num as month,
-    d.month_name as month_name,
+    year,
+    month_num AS month,
+    month_name,
     ROUND(
         COUNT(*) / (SUM(duration_seconds)::NUMERIC / 3600)
     , 2) AS tasks_per_hour
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_dates d
-ON
-    p.task_date = d.date
+    vw_combined_prod_table
 GROUP BY
-    d.year,
-    d.month_num,
-    d.month_name
+    year,
+    month_num,
+    month_name
 ORDER BY
-    d.month_num;
+    month;
 
 -- total PPH by activity
 SELECT 
-    a.activity_name as activity,
+    activity_name,
     ROUND(
         COUNT(*) / (SUM(duration_seconds)::NUMERIC / 3600)
     , 2) AS tasks_per_hour
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_activities a
-USING
-    (activity_id)
+    vw_combined_prod_table
 GROUP BY
-    a.activity_name
+    activity_name
 ORDER BY
     tasks_per_hour DESC;
 
 -- total PPH by team
 SELECT 
-    e.team as team,
+    team,
     ROUND(
         COUNT(*) / (SUM(duration_seconds)::NUMERIC / 3600)
     , 2) AS tasks_per_hour
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_employees e
-ON
-    p.user_id = e.employee_id
+    vw_combined_prod_table
 GROUP BY
-    e.team
+    team
 ORDER BY
     tasks_per_hour DESC;
 
@@ -236,54 +189,42 @@ ORDER BY
 SELECT
     COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
 FROM
-    warehouse.fact_production
+    vw_combined_prod_table;
 
 -- abort volume by month
 SELECT
-    d.year as year,
-    d.month_num as month,
-    d.month_name as month_name,
+    year,
+    month_num as month,
+    month_name,
     COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_dates d
-ON
-    p.task_date = d.date
+    vw_combined_prod_table
 GROUP BY
-    d.year,
-    d.month_num,
-    d.month_name
+    year,
+    month_num,
+    month_name
 ORDER BY
-    d.month_num;
+    month;
 
 -- abort volume by activity
 SELECT 
-    a.activity_name as activity,
+    activity_name,
     COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_activities a
-USING
-    (activity_id)
+    vw_combined_prod_table
 GROUP BY
-    a.activity_name
+    activity_name
 ORDER BY
     abort_volume DESC;
 
 -- total abort rate by team
 SELECT 
-    e.team as team,
+    team,
     COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_employees e
-ON
-    p.user_id = e.employee_id
+    vw_combined_prod_table
 GROUP BY
-    e.team
+    team
 ORDER BY
     abort_volume DESC;
 
@@ -293,60 +234,48 @@ SELECT
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
     , 2) * 100 AS abort_rate
 FROM
-    warehouse.fact_production;
+    vw_combined_prod_table;
 
 -- totals abort rate by month
 SELECT
-    d.year as year,
-    d.month_num as month,
-    d.month_name as month_name,
+    year,
+    month_num as month,
+    month_name,
     ROUND(
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
     , 2) * 100 AS abort_rate
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_dates d
-ON
-    p.task_date = d.date
+    vw_combined_prod_table
 GROUP BY
-    d.year,
-    d.month_num,
-    d.month_name
+    year,
+    month_num,
+    month_name
 ORDER BY
-    d.month_num;
+    month;
 
 -- total abort rate by activity
 SELECT 
-    a.activity_name as activity,
+    activity_name,
     ROUND(
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
     , 2) * 100 AS abort_rate
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_activities a
-USING
-    (activity_id)
+    vw_combined_prod_table
 GROUP BY
-    a.activity_name
+    activity_name
 ORDER BY
     abort_rate DESC;
 
 -- total abort rate by team
 SELECT 
-    e.team as team,
+    team,
     ROUND(
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
     , 2) * 100 AS abort_rate
 FROM
-    warehouse.fact_production p
-JOIN
-    warehouse.dim_employees e
-ON
-    p.user_id = e.employee_id
+    vw_combined_prod_table
 GROUP BY
-    e.team
+    team
 ORDER BY
     abort_rate DESC;
     
