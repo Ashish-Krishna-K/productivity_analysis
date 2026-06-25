@@ -59,9 +59,12 @@ employee_df = pd.read_csv(EMPLOYEE_LIST_CSV_PATH)
 activities_df = pd.read_csv(ACTIVITIES_LIST_CSV_PATH)
 
 # create intermediate dataframes
+agent_teams = {"Team A", "Team B", "Team C", "Team D"}
 agents_df = employee_df[employee_df["role"] == "Agent"]
 auditors_df = employee_df[employee_df["role"] == "Auditor"]
-managers_df = employee_df[employee_df["role"] == "Manager"]
+managers_df = employee_df[
+    (employee_df["role"] == "Manager") & (employee_df["team"].isin(agent_teams))
+]
 
 # mapping activity_name to it's activity_id
 activities_dict = activities_df.set_index("activity_name")["activity_id"].to_dict()
