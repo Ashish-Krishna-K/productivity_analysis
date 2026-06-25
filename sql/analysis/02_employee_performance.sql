@@ -22,7 +22,7 @@ SELECT
     employee_id,
     employee_name,
     tasks_per_hour,
-    RANK() OVER(ORDER BY tasks_per_hour DESC) AS PPH_ranking
+    DENSE_RANK() OVER(ORDER BY tasks_per_hour DESC) AS PPH_ranking
 FROM
     vw_emp_metrics
 ORDER BY
@@ -34,7 +34,7 @@ SELECT
     employee_id,
     employee_name,
     tasks_per_hour,
-    RANK() OVER(ORDER BY tasks_per_hour) AS PPH_ranking
+    DENSE_RANK() OVER(ORDER BY tasks_per_hour) AS PPH_ranking
 FROM
     vw_emp_metrics
 ORDER BY
@@ -54,11 +54,17 @@ ORDER BY
 -- PPH, AHT and Abort rate by tenure bucket
 SELECT
     tenure_bucket,
-    tasks_per_hour,
-    average_handling_time,
-    abort_rate
+    ROUND(
+        COUNT(task_id)::NUMERIC / (SUM(duration_seconds)::NUMERIC / 3600)
+    , 2) AS tasks_per_hour,
+    ROUND(AVG(duration_seconds), 2) AS average_handling_time,
+    ROUND((
+        COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
+    ) * 100, 2) AS abort_rate
 FROM
-    vw_emp_metrics
+    vw_combined_prod_table
+GROUP BY
+    tenure_bucket
 ORDER BY
     CASE tenure_bucket
         WHEN 'New' THEN 1

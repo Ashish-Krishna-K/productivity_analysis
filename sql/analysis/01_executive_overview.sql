@@ -50,7 +50,8 @@ ORDER BY
 
 -- total productive hours for the year
 SELECT
-    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
+    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours,
+    ROUND(8 * COUNT(DISTINCT employee_id) * COUNT(DISTINCT task_date), 2) AS total_available_hours
 FROM
     vw_combined_prod_table;
 
