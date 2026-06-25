@@ -8,15 +8,15 @@ SELECT
     MIN(department) AS department,
     MIN(team) AS team,
     COUNT(*) AS tasks_processed,
-    SUM(duration_seconds)::NUMERIC / 3600 AS productive_hours,
+    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS productive_hours,
     COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume,
-    (
+    ROUND(
         COUNT(task_id)::NUMERIC / (SUM(duration_seconds)::NUMERIC / 3600)
-    ) AS tasks_per_hour,
-    AVG(duration_seconds) AS average_handling_time,
-    (
+    , 2) AS tasks_per_hour,
+    ROUND(AVG(duration_seconds), 2) AS average_handling_time,
+    ROUND((
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
-    ) * 100 AS abort_rate,
+    ) * 100, 2) AS abort_rate,
     COUNT(DISTINCT task_date) AS working_days_cnt
 FROM
     vw_combined_prod_table
