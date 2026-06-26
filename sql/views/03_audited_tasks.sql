@@ -12,6 +12,6 @@ SELECT
 FROM
     vw_combined_prod_table
 WHERE
-    activity_id NOT IN ('ACTOO5', 'ACT006')
+    activity_id NOT IN ('ACT005', 'ACT006')
     AND
     task_id IN (SELECT task_id FROM audit_tasks);
