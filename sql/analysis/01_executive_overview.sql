@@ -1,11 +1,6 @@
 -- total tasks processed in the year
 SELECT
-    COUNT(*) AS total_tasks_processed
-FROM
-    vw_combined_prod_table;
-
--- unique tasks processed in the year
-SELECT
+    COUNT(*) AS total_tasks_processed,
     COUNT(DISTINCT task_id) AS unique_tasks_processed
 FROM
     vw_combined_prod_table;
@@ -15,7 +10,8 @@ SELECT
     year,
     month_num AS month,
     month_name,
-    COUNT(*) AS total_tasks_processed
+    COUNT(*) AS total_tasks_processed,
+    COUNT(DISTINCT task_id) AS unique_tasks_processed
 FROM
     vw_combined_prod_table
 GROUP BY
@@ -26,32 +22,16 @@ ORDER BY
     year,
     month_num;
 
--- total tasks processed by activity
-SELECT 
-    activity_name,
-    COUNT(*) AS total_tasks_processed
-FROM
-    vw_combined_prod_table
-GROUP BY
-    activity_name
-ORDER BY
-    total_tasks_processed DESC;
-
--- total tasks processed by team
-SELECT 
-    team,
-    COUNT(*) AS total_tasks_processed
-FROM
-    vw_combined_prod_table
-GROUP BY
-    team
-ORDER BY
-    total_tasks_processed DESC;
-
 -- total productive hours for the year
 SELECT
     ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours,
-    ROUND(8 * COUNT(DISTINCT employee_id) * COUNT(DISTINCT task_date), 2) AS total_available_hours
+    ROUND(8 * COUNT(DISTINCT employee_id) * COUNT(DISTINCT task_date), 2) AS total_available_hours,
+    ROUND(
+        (
+            (SUM(duration_seconds)::NUMERIC / 3600)::NUMERIC /
+            (8 * COUNT(DISTINCT employee_id) * COUNT(DISTINCT task_date))
+        ) *100
+    , 2) AS utilization
 FROM
     vw_combined_prod_table;
 
@@ -60,7 +40,14 @@ SELECT
     year,
     month_num AS month,
     month_name,
-    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
+    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours,
+    ROUND(8 * COUNT(DISTINCT employee_id) * COUNT(DISTINCT task_date), 2) AS total_available_hours,
+    ROUND(
+        (
+            (SUM(duration_seconds)::NUMERIC / 3600)::NUMERIC /
+            (8 * COUNT(DISTINCT employee_id) * COUNT(DISTINCT task_date))
+        ) *100
+    , 2) AS utilization
 FROM
     vw_combined_prod_table
 GROUP BY
@@ -68,29 +55,8 @@ GROUP BY
     month_num,
     month_name
 ORDER BY
+    year,
     month;
-
--- total productive hours by activity
-SELECT 
-    activity_name,
-    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
-FROM
-    vw_combined_prod_table
-GROUP BY
-    activity_name
-ORDER BY
-    total_productive_hours DESC;
-
--- total productive hours by team
-SELECT 
-    team,
-    ROUND(SUM(duration_seconds)::NUMERIC / 3600, 2) AS total_productive_hours
-FROM
-    vw_combined_prod_table
-GROUP BY
-    team
-ORDER BY
-    total_productive_hours DESC;
 
 -- total AHT for the year
 SELECT
@@ -111,29 +77,8 @@ GROUP BY
     month_num,
     month_name
 ORDER BY
+    year,
     month;
-
--- total AHT by activity
-SELECT 
-    activity_name,
-    ROUND(AVG(duration_seconds), 2) AS average_handling_time
-FROM
-    vw_combined_prod_table
-GROUP BY
-    activity_name
-ORDER BY
-    average_handling_time DESC;
-
--- total AHT by team
-SELECT 
-    team,
-    ROUND(AVG(duration_seconds), 2) AS average_handling_time
-FROM
-    vw_combined_prod_table
-GROUP BY
-    team
-ORDER BY
-    average_handling_time DESC;
 
 -- total PPH for the year
 SELECT
@@ -158,37 +103,17 @@ GROUP BY
     month_num,
     month_name
 ORDER BY
+    year,
     month;
-
--- total PPH by activity
-SELECT 
-    activity_name,
-    ROUND(
-        COUNT(*) / (SUM(duration_seconds)::NUMERIC / 3600)
-    , 2) AS tasks_per_hour
-FROM
-    vw_combined_prod_table
-GROUP BY
-    activity_name
-ORDER BY
-    tasks_per_hour DESC;
-
--- total PPH by team
-SELECT 
-    team,
-    ROUND(
-        COUNT(*) / (SUM(duration_seconds)::NUMERIC / 3600)
-    , 2) AS tasks_per_hour
-FROM
-    vw_combined_prod_table
-GROUP BY
-    team
-ORDER BY
-    tasks_per_hour DESC;
 
 -- total aborted tasks
 SELECT
-    COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
+    COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume,
+    ROUND(
+        (
+            COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
+        ) * 100
+    , 2) AS abort_rate
 FROM
     vw_combined_prod_table;
 
@@ -197,7 +122,12 @@ SELECT
     year,
     month_num as month,
     month_name,
-    COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
+    COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume,
+    ROUND(
+        (
+            COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
+        ) * 100
+    , 2) AS abort_rate
 FROM
     vw_combined_prod_table
 GROUP BY
@@ -205,78 +135,31 @@ GROUP BY
     month_num,
     month_name
 ORDER BY
+    year,
     month;
 
--- abort volume by activity
-SELECT 
-    activity_name,
-    COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
-FROM
-    vw_combined_prod_table
-GROUP BY
-    activity_name
-ORDER BY
-    abort_volume DESC;
-
--- total abort rate by team
-SELECT 
-    team,
-    COUNT(*) FILTER(WHERE exit_cd = 'ABRT') AS abort_volume
-FROM
-    vw_combined_prod_table
-GROUP BY
-    team
-ORDER BY
-    abort_volume DESC;
-
--- Total Abort rate for the year
+-- highest PPH agnet
 SELECT
-    ROUND(
-        COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
-    , 2) * 100 AS abort_rate
+    employee_id,
+    employee_name AS agent_with_highest_PPH,
+    tasks_per_hour
 FROM
-    vw_combined_prod_table;
+    vw_emp_metrics
+WHERE
+    role = 'Agent'
+ORDER BY
+    tasks_per_hour DESC
+LIMIT 1;
 
--- totals abort rate by month
+-- highest PPH auditor 
 SELECT
-    year,
-    month_num as month,
-    month_name,
-    ROUND(
-        COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
-    , 2) * 100 AS abort_rate
+    employee_id,
+    employee_name AS auditor_with_highest_PPH,
+    tasks_per_hour
 FROM
-    vw_combined_prod_table
-GROUP BY
-    year,
-    month_num,
-    month_name
+    vw_emp_metrics
+WHERE
+    role = 'Auditor'
 ORDER BY
-    month;
-
--- total abort rate by activity
-SELECT 
-    activity_name,
-    ROUND(
-        COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
-    , 2) * 100 AS abort_rate
-FROM
-    vw_combined_prod_table
-GROUP BY
-    activity_name
-ORDER BY
-    abort_rate DESC;
-
--- total abort rate by team
-SELECT 
-    team,
-    ROUND(
-        COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
-    , 2) * 100 AS abort_rate
-FROM
-    vw_combined_prod_table
-GROUP BY
-    team
-ORDER BY
-    abort_rate DESC;
-    
+    tasks_per_hour DESC
+LIMIT 1;

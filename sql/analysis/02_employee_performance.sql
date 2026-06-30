@@ -13,7 +13,7 @@ SELECT
     employee_id,
     employee_name,
     tasks_per_hour,
-    RANK() OVER(ORDER BY tasks_per_hour DESC) AS PPH_ranking
+    DENSE_RANK() OVER(ORDER BY tasks_per_hour DESC) AS PPH_ranking
 FROM 
     vw_emp_metrics;
 
