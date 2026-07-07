@@ -10,6 +10,8 @@
             "Experienced"
         )
 2. full_name = dim_employees[first_name] & " " & dim_employees[last_name]
+3. Manager Name = 
+    LOOKUPVALUE(dim_employees[full_name], dim_employees[employee_id], dim_employees[manager_id], "Operations Manager")
 
 ### Measures
 1. Total Tasks Processed = COUNT(fact_production[task_id])
