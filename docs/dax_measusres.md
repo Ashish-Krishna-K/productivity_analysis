@@ -166,4 +166,9 @@
             TopEmp,
             [Tasks per hour(PPH)]
         )
-28. 
+28. Audited Tasks = 
+    CALCULATE(
+        COUNTROWS(fact_production),
+        FILTER(fact_production, fact_production[audit_status] = "audited")
+    )
+29. 
