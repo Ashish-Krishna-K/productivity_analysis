@@ -17,7 +17,9 @@ SELECT
     ROUND((
         COUNT(*) FILTER(WHERE exit_cd = 'ABRT')::NUMERIC / COUNT(*)
     ) * 100, 2) AS abort_rate,
-    COUNT(DISTINCT task_date) AS working_days_cnt
+    COUNT(DISTINCT task_date) AS working_days_cnt,
+    COUNT(task_id) FILTER(WHERE audit_status = 'audited') AS audited_tasks,
+    COUNT(task_id) FILTER(WHERE escalation_status = 'escalated') AS escalated_tasks
 FROM
     vw_combined_prod_table
 GROUP BY

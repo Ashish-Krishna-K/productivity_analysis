@@ -49,22 +49,38 @@ FROM
 
 
 -- escalation metrics by activity
+WITH escalated_tasks AS (
+    SELECT 
+        *
+    FROM
+        vw_combined_prod_table
+    WHERE
+        escalation_status = 'escalated'
+)
 SELECT
     activity_name,
     COUNT(*) AS escalation_volume
 FROM
-    vw_escalated_tasks
+    escalated_tasks
 GROUP BY
     activity_name
 ORDER BY
     activity_name;
 
 -- escalation metrics by team
+WITH escalated_tasks AS (
+    SELECT 
+        *
+    FROM
+        vw_combined_prod_table
+    WHERE
+        escalation_status = 'escalated'
+)
 SELECT
     team,
     COUNT(*) AS escalation_volume
 FROM
-    vw_escalated_tasks
+    escalated_tasks
 GROUP BY
     team
 ORDER BY

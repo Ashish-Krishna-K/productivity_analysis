@@ -1,17 +1,7 @@
 CREATE OR REPLACE VIEW vw_audited_tasks AS 
-WITH audit_tasks AS (
-    SELECT 
-        task_id
-    FROM
-        warehouse.fact_production
-    WHERE
-        activity_id = 'ACT006'
-)
 SELECT
     *
 FROM
     vw_combined_prod_table
 WHERE
-    activity_id NOT IN ('ACT005', 'ACT006')
-    AND
-    task_id IN (SELECT task_id FROM audit_tasks);
+    audit_status = 'audited';

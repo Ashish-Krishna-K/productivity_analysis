@@ -8,6 +8,8 @@ CREATE TABLE IF NOT EXISTS warehouse.fact_production (
     exit_cd VARCHAR(4) NOT NULL,
     task_date DATE NOT NULL,
     duration_seconds INT NOT NULL,
+    audit_status TEXT NOT NULL,
+    escalation_status TEXT NOT NULL,
 
     FOREIGN KEY (task_date) REFERENCES warehouse.dim_dates(date),
     FOREIGN KEY (user_id) REFERENCES warehouse.dim_employees(employee_id),

@@ -113,22 +113,38 @@ ORDER BY
     abort_rate DESC;
 
 -- audit volume by team
+WITH audited_tasks AS (
+    SELECT 
+        *
+    FROM
+        vw_combined_prod_table
+    WHERE
+        audit_status = 'audited'
+)
 SELECT
     team,
     COUNT(*) AS volume_of_tasks_audited
 FROM
-    vw_audited_tasks
+    audited_tasks
 GROUP BY
     team
 ORDER BY
     volume_of_tasks_audited DESC;
 
 -- audit volume by activity
+WITH audited_tasks AS (
+    SELECT 
+        *
+    FROM
+        vw_combined_prod_table
+    WHERE
+        audit_status = 'audited'
+)
 SELECT
     activity_name,
     COUNT(*) AS volume_of_tasks_audited
 FROM
-    vw_audited_tasks
+    audited_tasks
 GROUP BY
     activity_name
 ORDER BY

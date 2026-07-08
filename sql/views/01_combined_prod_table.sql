@@ -7,6 +7,8 @@ SELECT
     p.exit_cd,
     p.task_date,
     p.duration_seconds,
+    p.audit_status,
+    p.escalation_status,
     a.activity_id,
     a.activity_name,
     a.activity_group,
