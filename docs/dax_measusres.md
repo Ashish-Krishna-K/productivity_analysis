@@ -171,4 +171,37 @@
         COUNTROWS(fact_production),
         FILTER(fact_production, fact_production[audit_status] = "audited")
     )
-29. 
+29. Agent Available Hours = 8 *
+    CALCULATE(
+        DISTINCTCOUNT(fact_production[user_id]),
+        dim_employees[role] = "Agent"
+    ) *
+    CALCULATE(
+        DISTINCTCOUNT(fact_production[task_date]),
+        dim_employees[role] = "Agent"
+    )
+30. Auditor Available Hours = 8 *
+    CALCULATE(
+        DISTINCTCOUNT(fact_production[user_id]),
+        dim_employees[role] = "Auditor"
+    ) *
+    CALCULATE(
+        DISTINCTCOUNT(fact_production[task_date]),
+        dim_employees[role] = "Auditor"
+    )
+31. Agent Productive Hours = DIVIDE(
+    CALCULATE(
+        SUM(fact_production[duration_seconds]),
+        dim_employees[role] = "Agent"
+    ), 
+    3600
+    )
+32. Auditor Productive Hours = DIVIDE(
+    CALCULATE(
+        SUM(fact_production[duration_seconds]),
+        FILTER(dim_employees, dim_employees[role] = "Auditor")
+    ), 
+    3600
+    )
+33. Agent Utilization % = DIVIDE([Agent Productive Hours], [Agent Available Hours])
+34. 
