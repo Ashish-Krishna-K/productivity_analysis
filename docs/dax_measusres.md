@@ -15,7 +15,6 @@
 
 ### Measures
 1. Total Tasks Processed = COUNT(fact_production[task_id])
-2. Unique Tasks Processed = DISTINCTCOUNT(fact_production[task_id])
 3. Audit Volume = 
     CALCULATE(
         COUNTROWS(fact_production),
@@ -44,15 +43,13 @@
     CALCULATE(
         COUNTROWS(fact_production),
         dim_activities[activity_id] IN {"ACT003", "ACT004"}
-    )
+   )
 16. Escalations Volume = 
     CALCULATE(
         COUNTROWS(fact_production),
         dim_activities[queue_type] = "escalation"
     )
 17. Escalation rate = DIVIDE([Escalations Volume], [Critical Processing Volume])
-18. Average Daily Volume = DIVIDE([Total Tasks Processed], [Working Days Count])
-19. Average Daily Productive Hours = DIVIDE([Productive Hours], [Working Days Count])
 20. Average Tasks per Employee = DIVIDE([Total Tasks Processed], [Employees Count])
 21. Agent with highest PPH = 
     VAR TopEmp = 
