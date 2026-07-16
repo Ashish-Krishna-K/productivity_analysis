@@ -224,7 +224,7 @@ Productive Hours ÷ Available Hours
 
 The DAX calculations used in the measures and calculated columns are documented here:
 
-[DAX Documenation](/docs/dax_documenation.md)
+[DAX Documenation](/docs/dax_documentation.md)
 
 ## Dashboard Pages
 

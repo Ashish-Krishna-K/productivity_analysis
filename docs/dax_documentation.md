@@ -99,13 +99,13 @@
             TopEmp,
             [Tasks per hour(PPH)]
         )
-24. Highest Agent PPH = 
+24. Highest Auditor PPH = 
     VAR TopEmp = 
         TOPN(
             1,
             FILTER(
                 dim_employees,
-                dim_employees[role] = "Agent"
+                dim_employees[role] = "Auditor"
             ),
             [Tasks per hour(PPH)], DESC,
             dim_employees[employee_id], ASC
@@ -146,22 +146,6 @@
         MAXX(
             TopEmp,
             dim_employees[full_name]
-        )
-27. Highest Agent Abort rate = 
-    VAR TopEmp = 
-        TOPN(
-            1,
-            FILTER(
-                dim_employees,
-                dim_employees[role] = "Agent"
-            ),
-            [Abort rate], DESC,
-            dim_employees[employee_id], ASC
-        )
-    RETURN
-        MAXX(
-            TopEmp,
-            [Tasks per hour(PPH)]
         )
 28. Audited Tasks = 
     CALCULATE(
